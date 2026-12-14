@@ -13,6 +13,7 @@
 #include <stdexcept>
 #include <utility>
 
+#include "minicad/io/Dxf.hpp"
 #include "minicad/io/SceneSerializer.hpp"
 #include "gl/Gl.hpp"
 #include "render/Screenshot.hpp"
@@ -634,6 +635,12 @@ void Application::openFileDialog(FileDialog dialog) {
         case FileDialog::ExportStl:
             pathInput_ = base.string() + ".stl";
             break;
+        case FileDialog::ImportDxf:
+            pathInput_ = (std::filesystem::current_path() / "drawing.dxf").string();
+            break;
+        case FileDialog::ExportDxf:
+            pathInput_ = base.string() + kDxfExtension;
+            break;
         case FileDialog::None:
             return;
     }
@@ -659,6 +666,12 @@ void Application::confirmFileDialog() {
             break;
         case FileDialog::ExportStl:
             exportFile(path, ExportFormat::Stl);
+            break;
+        case FileDialog::ImportDxf:
+            importDxfFile(path);
+            break;
+        case FileDialog::ExportDxf:
+            exportDxfFile(path);
             break;
         case FileDialog::None:
             break;
@@ -686,6 +699,21 @@ void Application::loadSample() {
 }
 
 void Application::openFile(const std::filesystem::path& path) {
+    if (hasDxfExtension(path)) {
+        try {
+            DxfImportResult imported = importDxf(path);
+            const std::string summary = imported.report.summary(imported.entities.size());
+            newScene();
+            for (Entity& entity : takeImportedEntities(std::move(imported))) {
+                scene_.add(std::move(entity));
+            }
+            frameSelection();
+            showStatus(summary);
+        } catch (const std::exception& error) {
+            showError("Could not open " + path.string() + "\n\n" + error.what());
+        }
+        return;
+    }
     try {
         Scene loaded = loadScene(path);
         newScene();
@@ -725,6 +753,67 @@ void Application::exportFile(const std::filesystem::path& path, ExportFormat for
         exportScene(path, scene_, format);
         showStatus("Exported " + std::to_string(exportableTriangleCount(scene_)) + " triangles to " +
                    path.filename().string());
+    } catch (const std::exception& error) {
+        showError(error.what());
+    }
+}
+
+std::vector<Entity> Application::takeImportedEntities(DxfImportResult imported) {
+    for (const std::string& warning : imported.report.warnings) {
+        std::fprintf(stderr, "minicad: DXF import: %s\n", warning.c_str());
+    }
+    std::vector<Entity> entities = std::move(imported.entities);
+    std::vector<std::string> names;
+    for (Entity& entity : entities) {
+        const auto taken = [&](const std::string& name) {
+            return std::any_of(scene_.entities().begin(), scene_.entities().end(),
+                               [&](const Entity& e) { return e.name == name; }) ||
+                   std::find(names.begin(), names.end(), name) != names.end();
+        };
+        if (taken(entity.name)) {
+            const std::string base = entity.name;
+            for (int n = 1; taken(entity.name); ++n) {
+                entity.name = base + " " + std::to_string(n);
+            }
+        }
+        names.push_back(entity.name);
+        entity.id = scene_.reserveId();
+    }
+    return entities;
+}
+
+void Application::importDxfFile(const std::filesystem::path& path) {
+    try {
+        DxfImportResult imported = importDxf(path);
+        const std::string summary = imported.report.summary(imported.entities.size());
+        if (imported.entities.empty()) {
+            showError("Nothing to import from " + path.filename().string() + "\n\n" + summary);
+            return;
+        }
+
+        std::vector<std::unique_ptr<Command>> children;
+        std::vector<EntityId> created;
+        for (Entity& entity : takeImportedEntities(std::move(imported))) {
+            created.push_back(entity.id);
+            auto command = std::make_unique<AddEntityCommand>(std::move(entity));
+            command->apply(scene_);
+            children.push_back(std::move(command));
+        }
+        history_.record(
+            std::make_unique<CompositeCommand>("Import " + path.filename().string(), std::move(children)));
+        selection_.set(std::move(created));
+        frameSelection();
+        showStatus(summary);
+    } catch (const std::exception& error) {
+        showError("Could not import " + path.string() + "\n\n" + error.what());
+    }
+}
+
+void Application::exportDxfFile(const std::filesystem::path& path) {
+    try {
+        exportDxf(path, scene_);
+        showStatus("Exported " + std::to_string(scene_.size()) + " objects to " + path.filename().string() +
+                   " (DXF R12)");
     } catch (const std::exception& error) {
         showError(error.what());
     }

@@ -105,7 +105,13 @@ void Application::drawMenuBar() {
             openFileDialog(FileDialog::SaveAs);
         }
         ImGui::Separator();
+        if (ImGui::MenuItem("Import AutoCAD DXF...")) {
+            openFileDialog(FileDialog::ImportDxf);
+        }
         if (ImGui::BeginMenu("Export")) {
+            if (ImGui::MenuItem("AutoCAD DXF (R12)...")) {
+                openFileDialog(FileDialog::ExportDxf);
+            }
             if (ImGui::MenuItem("Wavefront OBJ...")) {
                 openFileDialog(FileDialog::ExportObj);
             }
@@ -551,7 +557,7 @@ void Application::drawModals() {
     const char* dialogTitle = "File";
     switch (fileDialog_) {
         case FileDialog::Open:
-            dialogTitle = "Open Scene";
+            dialogTitle = "Open Scene (.minicad or .dxf)";
             break;
         case FileDialog::SaveAs:
             dialogTitle = "Save Scene As";
@@ -561,6 +567,12 @@ void Application::drawModals() {
             break;
         case FileDialog::ExportStl:
             dialogTitle = "Export Binary STL";
+            break;
+        case FileDialog::ImportDxf:
+            dialogTitle = "Import AutoCAD DXF";
+            break;
+        case FileDialog::ExportDxf:
+            dialogTitle = "Export AutoCAD DXF";
             break;
         case FileDialog::None:
             break;

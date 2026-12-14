@@ -6,9 +6,11 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "minicad/edit/CommandStack.hpp"
 #include "minicad/edit/WorkPlane.hpp"
+#include "minicad/io/Dxf.hpp"
 #include "minicad/io/MeshExport.hpp"
 #include "minicad/scene/Scene.hpp"
 #include "minicad/scene/Selection.hpp"
@@ -39,7 +41,7 @@ public:
     int run(const LaunchOptions& options);
 
 private:
-    enum class FileDialog { None, Open, SaveAs, ExportObj, ExportStl };
+    enum class FileDialog { None, Open, SaveAs, ImportDxf, ExportObj, ExportStl, ExportDxf };
     enum class PendingAction { None, NewScene, OpenFile, LoadSample, Quit };
 
     struct MeshStats {
@@ -85,6 +87,9 @@ private:
     void saveFile(std::filesystem::path path);
     void save();
     void exportFile(const std::filesystem::path& path, ExportFormat format);
+    void importDxfFile(const std::filesystem::path& path);
+    void exportDxfFile(const std::filesystem::path& path);
+    std::vector<Entity> takeImportedEntities(DxfImportResult imported);
     void showError(std::string message);
     void showStatus(std::string message);
 
