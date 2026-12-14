@@ -7,7 +7,8 @@ add_executable(minicad_tests
   CameraTest.cpp
   ToolTest.cpp
   SerializerTest.cpp
-  ExportTest.cpp)
+  ExportTest.cpp
+  DxfTest.cpp)
 
 target_link_libraries(minicad_tests PRIVATE minicad::core minicad_options GTest::gtest_main)
 

@@ -17,7 +17,9 @@ add_library(minicad_core STATIC
   src/tools/PrimitiveTool.cpp
   src/tools/PolylineTool.cpp
   src/io/SceneSerializer.cpp
-  src/io/MeshExport.cpp)
+  src/io/MeshExport.cpp
+  src/io/AciColors.cpp
+  src/io/Dxf.cpp)
 
 add_library(minicad::core ALIAS minicad_core)
 
