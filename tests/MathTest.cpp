@@ -1,10 +1,10 @@
 #include <random>
 
 #include "TestHelpers.hpp"
-#include "draft3d/math/Mat4.hpp"
-#include "draft3d/math/Quat.hpp"
+#include "minicad/math/Mat4.hpp"
+#include "minicad/math/Quat.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 TEST(Vec3Test, CrossProductFollowsRightHandRule) {
@@ -109,4 +109,4 @@ TEST(QuatTest, SlerpHalfwayIsHalfTheAngle) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

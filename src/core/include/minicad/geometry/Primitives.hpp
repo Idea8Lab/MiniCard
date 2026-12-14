@@ -1,8 +1,8 @@
 #pragma once
 
-#include "draft3d/geometry/Mesh.hpp"
+#include "minicad/geometry/Mesh.hpp"
 
-namespace draft3d::primitives {
+namespace minicad::primitives {
 
 Mesh box(Vec3 size);
 
@@ -14,4 +14,4 @@ Mesh cone(float radius, float height, int segments);
 
 Mesh torus(float majorRadius, float minorRadius, int segments, int sides);
 
-}  // namespace draft3d::primitives
+}  // namespace minicad::primitives

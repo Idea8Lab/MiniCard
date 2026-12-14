@@ -13,13 +13,13 @@
 #include <stdexcept>
 #include <utility>
 
-#include "draft3d/io/SceneSerializer.hpp"
+#include "minicad/io/SceneSerializer.hpp"
 #include "gl/Gl.hpp"
 #include "render/Screenshot.hpp"
-#include "draft3d/tools/SelectTool.hpp"
+#include "minicad/tools/SelectTool.hpp"
 #include "ui/SampleScene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -118,7 +118,7 @@ int Application::run(const LaunchOptions& options) {
         renderer_ = std::make_unique<Renderer>();
         renderer_->init();
     } catch (const std::exception& error) {
-        std::fprintf(stderr, "draft3d: renderer initialisation failed: %s\n", error.what());
+        std::fprintf(stderr, "minicad: renderer initialisation failed: %s\n", error.what());
         return 1;
     }
 
@@ -140,7 +140,7 @@ int Application::run(const LaunchOptions& options) {
         try {
             startRecording(*options.recordFile);
         } catch (const std::exception& error) {
-            std::fprintf(stderr, "draft3d: %s\n", error.what());
+            std::fprintf(stderr, "minicad: %s\n", error.what());
             return 1;
         }
     }
@@ -170,7 +170,7 @@ int Application::run(const LaunchOptions& options) {
 bool Application::initWindow(bool recording) {
     glfwSetErrorCallback(glfwErrorCallback);
     if (glfwInit() == 0) {
-        std::fprintf(stderr, "draft3d: failed to initialise GLFW\n");
+        std::fprintf(stderr, "minicad: failed to initialise GLFW\n");
         return false;
     }
 
@@ -183,10 +183,10 @@ bool Application::initWindow(bool recording) {
     glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_TRUE);
 #endif
 
-    window_ = recording ? glfwCreateWindow(1280, 800, "Draft3D", nullptr, nullptr)
-                        : glfwCreateWindow(1600, 960, "Draft3D", nullptr, nullptr);
+    window_ = recording ? glfwCreateWindow(1280, 800, "MiniCad", nullptr, nullptr)
+                        : glfwCreateWindow(1600, 960, "MiniCad", nullptr, nullptr);
     if (window_ == nullptr) {
-        std::fprintf(stderr, "draft3d: could not create an OpenGL 3.3 core window\n");
+        std::fprintf(stderr, "minicad: could not create an OpenGL 3.3 core window\n");
         glfwTerminate();
         return false;
     }
@@ -195,7 +195,7 @@ bool Application::initWindow(bool recording) {
 
     std::string missing;
     if (!gl::load(glfwGetProcAddress, missing)) {
-        std::fprintf(stderr, "draft3d: OpenGL function %s is unavailable\n", missing.c_str());
+        std::fprintf(stderr, "minicad: OpenGL function %s is unavailable\n", missing.c_str());
         return false;
     }
     return true;
@@ -298,7 +298,7 @@ void Application::frame() {
         try {
             saveFramebufferBmp(*screenshotFile_, target.framebufferWidth, target.framebufferHeight);
         } catch (const std::exception& error) {
-            std::fprintf(stderr, "draft3d: %s\n", error.what());
+            std::fprintf(stderr, "minicad: %s\n", error.what());
         }
         quitConfirmed_ = true;
         glfwSetWindowShouldClose(window_, GLFW_TRUE);
@@ -490,7 +490,7 @@ void Application::handleShortcuts() {
 
 void Application::updateTitle() {
     const std::string name = currentFile_.empty() ? std::string("Untitled") : currentFile_.filename().string();
-    std::string title = name + (history_.isDirty() ? " *" : "") + " - Draft3D";
+    std::string title = name + (history_.isDirty() ? " *" : "") + " - MiniCad";
     if (title != windowTitle_) {
         windowTitle_ = std::move(title);
         glfwSetWindowTitle(window_, windowTitle_.c_str());
@@ -622,7 +622,7 @@ void Application::openFileDialog(FileDialog dialog) {
                                                                                     .replace_extension();
     switch (dialog) {
         case FileDialog::Open:
-            pathInput_ = currentFile_.empty() ? (std::filesystem::current_path() / "scene.draft3d").string()
+            pathInput_ = currentFile_.empty() ? (std::filesystem::current_path() / "scene.minicad").string()
                                               : currentFile_.string();
             break;
         case FileDialog::SaveAs:
@@ -792,4 +792,4 @@ void Application::showStatus(std::string message) {
     statusUntil_ = glfwGetTime() + kStatusSeconds;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

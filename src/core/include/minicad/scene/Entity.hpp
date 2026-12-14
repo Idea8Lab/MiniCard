@@ -3,10 +3,10 @@
 #include <cstdint>
 #include <string>
 
-#include "draft3d/geometry/Mesh.hpp"
-#include "draft3d/scene/Shape.hpp"
+#include "minicad/geometry/Mesh.hpp"
+#include "minicad/scene/Shape.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 using EntityId = std::uint64_t;
 inline constexpr EntityId kNoEntity = 0;
@@ -50,4 +50,4 @@ private:
     std::uint64_t revision_ = 0;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "draft3d/math/Geometry.hpp"
+#include "minicad/math/Geometry.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct WorkPlane {
     float elevation = 0.0f;
@@ -19,4 +19,4 @@ struct WorkPlane {
     std::optional<Vec3> pointUnder(const Ray& ray) const;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

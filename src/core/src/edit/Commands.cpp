@@ -1,9 +1,9 @@
-#include "draft3d/edit/Commands.hpp"
+#include "minicad/edit/Commands.hpp"
 
 #include <stdexcept>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 AddEntityCommand::AddEntityCommand(Entity entity) : entity_(std::move(entity)) {
     if (entity_.id == kNoEntity) {
@@ -75,4 +75,4 @@ void CompositeCommand::revert(Scene& scene) {
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

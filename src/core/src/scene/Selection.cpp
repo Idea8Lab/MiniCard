@@ -1,11 +1,11 @@
-#include "draft3d/scene/Selection.hpp"
+#include "minicad/scene/Selection.hpp"
 
 #include <algorithm>
 #include <utility>
 
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 bool Selection::contains(EntityId id) const { return std::find(ids_.begin(), ids_.end(), id) != ids_.end(); }
 
@@ -40,4 +40,4 @@ std::optional<EntityId> Selection::single() const {
     return std::nullopt;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

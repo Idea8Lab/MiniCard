@@ -4,9 +4,9 @@
 #include <cstdint>
 #include <vector>
 
-#include "draft3d/math/Geometry.hpp"
+#include "minicad/math/Geometry.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct Mesh {
     std::vector<Vec3> positions;
@@ -30,4 +30,4 @@ struct Mesh {
     Mesh transformed(const Mat4& matrix) const;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

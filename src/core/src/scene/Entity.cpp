@@ -1,11 +1,11 @@
-#include "draft3d/scene/Entity.hpp"
+#include "minicad/scene/Entity.hpp"
 
 #include <atomic>
 #include <utility>
 
-#include "draft3d/math/Quat.hpp"
+#include "minicad/math/Quat.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -63,4 +63,4 @@ bool Entity::sameState(const Entity& other) const {
            visible == other.visible && shape_ == other.shape_;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,13 +1,13 @@
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/tools/Tool.hpp"
 
 #include <array>
 #include <cmath>
 
-#include "draft3d/tools/PolylineTool.hpp"
-#include "draft3d/tools/PrimitiveTool.hpp"
-#include "draft3d/tools/SelectTool.hpp"
+#include "minicad/tools/PolylineTool.hpp"
+#include "minicad/tools/PrimitiveTool.hpp"
+#include "minicad/tools/SelectTool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 void Overlay::clear() {
     lines.clear();
@@ -110,4 +110,4 @@ Vec3 paletteColor(EntityId id) {
     return kPalette[static_cast<std::size_t>(id % kPalette.size())];
 }
 
-}  // namespace draft3d
+}  // namespace minicad

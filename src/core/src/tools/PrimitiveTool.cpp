@@ -1,4 +1,4 @@
-#include "draft3d/tools/PrimitiveTool.hpp"
+#include "minicad/tools/PrimitiveTool.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -7,9 +7,9 @@
 #include <stdexcept>
 #include <utility>
 
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -243,4 +243,4 @@ void PrimitiveTool::buildOverlay(const ToolContext& ctx, Overlay& overlay) const
     overlay.preview = previewEntity();
 }
 
-}  // namespace draft3d
+}  // namespace minicad

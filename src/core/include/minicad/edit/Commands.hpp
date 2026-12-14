@@ -5,9 +5,9 @@
 #include <string>
 #include <vector>
 
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class Command {
 public:
@@ -76,4 +76,4 @@ private:
     std::vector<std::unique_ptr<Command>> children_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

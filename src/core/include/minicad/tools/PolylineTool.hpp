@@ -3,9 +3,9 @@
 #include <optional>
 #include <vector>
 
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/tools/Tool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class PolylineTool final : public Tool {
 public:
@@ -34,4 +34,4 @@ private:
     bool hoverClosesLoop_ = false;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

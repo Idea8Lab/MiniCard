@@ -2,10 +2,10 @@
 
 #include <limits>
 
-#include "draft3d/math/Mat4.hpp"
-#include "draft3d/math/Vec.hpp"
+#include "minicad/math/Mat4.hpp"
+#include "minicad/math/Vec.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct Ray {
     Vec3 origin;
@@ -67,4 +67,4 @@ struct Aabb {
     }
 };
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,11 +1,11 @@
-#include "draft3d/geometry/Mesh.hpp"
+#include "minicad/geometry/Mesh.hpp"
 
 #include <array>
 #include <cmath>
 #include <map>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -143,4 +143,4 @@ Mesh Mesh::transformed(const Mat4& matrix) const {
     return result;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

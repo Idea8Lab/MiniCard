@@ -1,7 +1,7 @@
 #include "TestHelpers.hpp"
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 TEST(IntersectTest, RayHitsPlaneInFront) {
@@ -72,4 +72,4 @@ TEST(IntersectTest, PointSegmentDistance2D) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

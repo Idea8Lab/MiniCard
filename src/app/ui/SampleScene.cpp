@@ -2,9 +2,9 @@
 
 #include <utility>
 
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/tools/Tool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -34,4 +34,4 @@ Scene makeSampleScene() {
     return scene;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

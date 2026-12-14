@@ -2,10 +2,10 @@
 
 #include <string_view>
 
-#include "draft3d/math/Mat4.hpp"
+#include "minicad/math/Mat4.hpp"
 #include "gl/Gl.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class ShaderProgram {
 public:
@@ -30,4 +30,4 @@ private:
     gl::GLuint id_ = 0;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

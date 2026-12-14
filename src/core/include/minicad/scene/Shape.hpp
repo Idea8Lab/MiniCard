@@ -4,9 +4,9 @@
 #include <variant>
 #include <vector>
 
-#include "draft3d/geometry/Mesh.hpp"
+#include "minicad/geometry/Mesh.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct BoxShape {
     Vec3 size{1.0f, 1.0f, 1.0f};
@@ -63,4 +63,4 @@ bool isSolid(const Shape& shape);
 
 float polylineLength(const std::vector<Vec3>& points, bool closed);
 
-}  // namespace draft3d
+}  // namespace minicad

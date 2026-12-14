@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -308,4 +308,4 @@ void Renderer::render(const Scene& scene, const Selection& selection, const Over
     gl::UseProgram(0);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -3,9 +3,9 @@
 #include <optional>
 #include <vector>
 
-#include "draft3d/scene/Entity.hpp"
+#include "minicad/scene/Entity.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class Scene;
 
@@ -30,4 +30,4 @@ private:
     std::vector<EntityId> ids_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

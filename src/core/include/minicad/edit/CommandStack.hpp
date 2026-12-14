@@ -6,9 +6,9 @@
 #include <string>
 #include <vector>
 
-#include "draft3d/edit/Commands.hpp"
+#include "minicad/edit/Commands.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class CommandStack {
 public:
@@ -36,4 +36,4 @@ private:
     std::size_t cleanDepth_ = 0;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

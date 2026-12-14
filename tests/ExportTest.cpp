@@ -3,9 +3,9 @@
 #include <sstream>
 
 #include "TestHelpers.hpp"
-#include "draft3d/io/MeshExport.hpp"
+#include "minicad/io/MeshExport.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 std::size_t countLinesStartingWith(const std::string& text, const std::string& prefix) {
@@ -62,4 +62,4 @@ TEST(ExportTest, BinaryStlHasCorrectLayout) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

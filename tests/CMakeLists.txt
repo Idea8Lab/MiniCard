@@ -1,4 +1,4 @@
-add_executable(draft3d_tests
+add_executable(minicad_tests
   MathTest.cpp
   IntersectTest.cpp
   MeshTest.cpp
@@ -9,7 +9,7 @@ add_executable(draft3d_tests
   SerializerTest.cpp
   ExportTest.cpp)
 
-target_link_libraries(draft3d_tests PRIVATE draft3d::core draft3d_options GTest::gtest_main)
+target_link_libraries(minicad_tests PRIVATE minicad::core minicad_options GTest::gtest_main)
 
 include(GoogleTest)
-gtest_discover_tests(draft3d_tests DISCOVERY_MODE PRE_TEST)
+gtest_discover_tests(minicad_tests DISCOVERY_MODE PRE_TEST)

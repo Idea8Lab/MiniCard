@@ -1,8 +1,8 @@
 #include "TestHelpers.hpp"
-#include "draft3d/scene/Scene.hpp"
-#include "draft3d/scene/Selection.hpp"
+#include "minicad/scene/Scene.hpp"
+#include "minicad/scene/Selection.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 Entity makeBox(std::string name, Vec3 position, Vec3 size = {1, 1, 1}) {
@@ -133,4 +133,4 @@ TEST(SelectionTest, ToggleAndPrune) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

@@ -2,10 +2,10 @@
 
 #include <gtest/gtest.h>
 
-#include "draft3d/math/Mat4.hpp"
-#include "draft3d/math/Vec.hpp"
+#include "minicad/math/Mat4.hpp"
+#include "minicad/math/Vec.hpp"
 
-namespace draft3d::test {
+namespace minicad::test {
 
 inline ::testing::AssertionResult vecNear(const char* aExpr, const char* bExpr, const char*, Vec3 a, Vec3 b,
                                           float epsilon) {
@@ -31,7 +31,7 @@ inline ::testing::AssertionResult matNear(const char* aExpr, const char* bExpr, 
     return failure;
 }
 
-}  // namespace draft3d::test
+}  // namespace minicad::test
 
-#define EXPECT_VEC3_NEAR(a, b, eps) EXPECT_PRED_FORMAT3(::draft3d::test::vecNear, a, b, eps)
-#define EXPECT_MAT4_NEAR(a, b, eps) EXPECT_PRED_FORMAT3(::draft3d::test::matNear, a, b, eps)
+#define EXPECT_VEC3_NEAR(a, b, eps) EXPECT_PRED_FORMAT3(::minicad::test::vecNear, a, b, eps)
+#define EXPECT_MAT4_NEAR(a, b, eps) EXPECT_PRED_FORMAT3(::minicad::test::matNear, a, b, eps)

@@ -1,9 +1,9 @@
 #include "TestHelpers.hpp"
-#include "draft3d/tools/PolylineTool.hpp"
-#include "draft3d/tools/PrimitiveTool.hpp"
-#include "draft3d/tools/SelectTool.hpp"
+#include "minicad/tools/PolylineTool.hpp"
+#include "minicad/tools/PrimitiveTool.hpp"
+#include "minicad/tools/SelectTool.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 constexpr Vec2 kViewport{1280.0f, 720.0f};
@@ -230,4 +230,4 @@ TEST_F(ToolTest, OverlayShowsPreviewWhileDrawing) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

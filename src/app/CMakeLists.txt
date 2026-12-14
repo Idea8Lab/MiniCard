@@ -1,4 +1,4 @@
-add_executable(draft3d
+add_executable(minicad
   main.cpp
   gl/Gl.cpp
   render/Shader.cpp
@@ -10,6 +10,6 @@ add_executable(draft3d
   ui/Panels.cpp
   ui/SampleScene.cpp)
 
-target_include_directories(draft3d PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-target_compile_definitions(draft3d PRIVATE GLFW_INCLUDE_NONE)
-target_link_libraries(draft3d PRIVATE draft3d::core draft3d_options imgui glfw)
+target_include_directories(minicad PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(minicad PRIVATE GLFW_INCLUDE_NONE)
+target_link_libraries(minicad PRIVATE minicad::core minicad_options imgui glfw)

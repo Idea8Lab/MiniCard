@@ -1,13 +1,13 @@
-add_library(draft3d_options INTERFACE)
+add_library(minicad_options INTERFACE)
 
 if(MSVC)
-  target_compile_options(draft3d_options INTERFACE /W4 /permissive- /utf-8 /Zc:preprocessor)
-  target_compile_definitions(draft3d_options INTERFACE NOMINMAX _USE_MATH_DEFINES)
-  if(DRAFT3D_WARNINGS_AS_ERRORS)
-    target_compile_options(draft3d_options INTERFACE /WX)
+  target_compile_options(minicad_options INTERFACE /W4 /permissive- /utf-8 /Zc:preprocessor)
+  target_compile_definitions(minicad_options INTERFACE NOMINMAX _USE_MATH_DEFINES)
+  if(MINICAD_WARNINGS_AS_ERRORS)
+    target_compile_options(minicad_options INTERFACE /WX)
   endif()
 else()
-  target_compile_options(draft3d_options INTERFACE
+  target_compile_options(minicad_options INTERFACE
     -Wall
     -Wextra
     -Wpedantic
@@ -17,16 +17,16 @@ else()
     -Wcast-align
     -Woverloaded-virtual
     -Wimplicit-fallthrough)
-  if(DRAFT3D_WARNINGS_AS_ERRORS)
-    target_compile_options(draft3d_options INTERFACE -Werror)
+  if(MINICAD_WARNINGS_AS_ERRORS)
+    target_compile_options(minicad_options INTERFACE -Werror)
   endif()
 endif()
 
-if(DRAFT3D_SANITIZE)
+if(MINICAD_SANITIZE)
   if(MSVC)
-    message(WARNING "DRAFT3D_SANITIZE is only supported with GCC and Clang")
+    message(WARNING "MINICAD_SANITIZE is only supported with GCC and Clang")
   else()
-    target_compile_options(draft3d_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
-    target_link_options(draft3d_options INTERFACE -fsanitize=address,undefined)
+    target_compile_options(minicad_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+    target_link_options(minicad_options INTERFACE -fsanitize=address,undefined)
   endif()
 endif()

@@ -1,8 +1,8 @@
-#include "draft3d/scene/Shape.hpp"
+#include "minicad/scene/Shape.hpp"
 
-#include "draft3d/geometry/Primitives.hpp"
+#include "minicad/geometry/Primitives.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 Mesh buildMesh(const Shape& shape) {
     return std::visit(
@@ -42,4 +42,4 @@ float polylineLength(const std::vector<Vec3>& points, bool closed) {
     return total;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

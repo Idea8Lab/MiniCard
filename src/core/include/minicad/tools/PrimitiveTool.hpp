@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/tools/Tool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class PrimitiveTool final : public Tool {
 public:
@@ -46,4 +46,4 @@ private:
     Vec2 heightPixel_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

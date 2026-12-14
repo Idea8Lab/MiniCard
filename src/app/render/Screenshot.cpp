@@ -9,7 +9,7 @@
 
 #include "gl/Gl.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -75,4 +75,4 @@ void saveFramebufferBmp(const std::filesystem::path& path, int width, int height
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

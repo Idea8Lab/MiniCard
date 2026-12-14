@@ -1,9 +1,9 @@
 #include <memory>
 
 #include "TestHelpers.hpp"
-#include "draft3d/edit/CommandStack.hpp"
+#include "minicad/edit/CommandStack.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 Entity reservedBox(Scene& scene, std::string name) {
@@ -113,4 +113,4 @@ TEST(CommandTest, AddRequiresReservedId) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

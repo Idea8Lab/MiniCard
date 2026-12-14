@@ -1,8 +1,8 @@
-#include "draft3d/edit/CommandStack.hpp"
+#include "minicad/edit/CommandStack.hpp"
 
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 void CommandStack::execute(std::unique_ptr<Command> command, Scene& scene) {
     command->apply(scene);
@@ -49,4 +49,4 @@ void CommandStack::clear() {
     cleanDepth_ = 0;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -6,13 +6,13 @@
 #include <string_view>
 #include <vector>
 
-#include "draft3d/edit/CommandStack.hpp"
-#include "draft3d/edit/WorkPlane.hpp"
-#include "draft3d/scene/Scene.hpp"
-#include "draft3d/scene/Selection.hpp"
-#include "draft3d/view/OrbitCamera.hpp"
+#include "minicad/edit/CommandStack.hpp"
+#include "minicad/edit/WorkPlane.hpp"
+#include "minicad/scene/Scene.hpp"
+#include "minicad/scene/Selection.hpp"
+#include "minicad/view/OrbitCamera.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct LineVertex {
     Vec3 position;
@@ -88,4 +88,4 @@ std::unique_ptr<Tool> makeTool(ToolKind kind);
 
 Vec3 paletteColor(EntityId id);
 
-}  // namespace draft3d
+}  // namespace minicad

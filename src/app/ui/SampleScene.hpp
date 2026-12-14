@@ -1,9 +1,9 @@
 #pragma once
 
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 Scene makeSampleScene();
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "draft3d/math/Geometry.hpp"
+#include "minicad/math/Geometry.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct TriangleHit {
     float t = 0.0f;
@@ -31,4 +31,4 @@ RayLineClosest closestRaySegment(const Ray& ray, Vec3 a, Vec3 b);
 
 float distancePointSegment(Vec2 p, Vec2 a, Vec2 b);
 
-}  // namespace draft3d
+}  // namespace minicad

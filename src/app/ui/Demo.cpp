@@ -7,14 +7,14 @@
 #include "gl/Gl.hpp"
 
 #if defined(_WIN32)
-#define DRAFT3D_POPEN _popen
-#define DRAFT3D_PCLOSE _pclose
+#define MINICAD_POPEN _popen
+#define MINICAD_PCLOSE _pclose
 #else
-#define DRAFT3D_POPEN popen
-#define DRAFT3D_PCLOSE pclose
+#define MINICAD_POPEN popen
+#define MINICAD_PCLOSE pclose
 #endif
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -124,7 +124,7 @@ std::unique_ptr<DemoScript> DemoScript::makeTour(DemoHost host) {
 
     s.run([](const DemoHost& h) { h.resetScene(); })
         .moveTo(center, 1)
-        .caption("Draft3D: a parametric 3D drawing app in C++20")
+        .caption("MiniCad: a parametric 3D drawing app in C++20")
         .wait(70);
 
     s.caption("Box: click a corner, click the opposite corner, pull up the height")
@@ -208,7 +208,7 @@ std::unique_ptr<DemoScript> DemoScript::makeTour(DemoHost host) {
         .key(ImGuiKey_0)
         .wait(45);
 
-    s.caption("Save as .draft3d, export OBJ or binary STL").wait(80);
+    s.caption("Save as .minicad, export OBJ or binary STL").wait(80);
     return demo;
 }
 
@@ -218,9 +218,9 @@ FrameRecorder::FrameRecorder(const std::string& outputPath, int width, int heigh
                                 "x" + std::to_string(height) + " -r " + std::to_string(fps) +
                                 " -i - -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p \"" + outputPath + "\"";
 #if defined(_WIN32)
-    pipe_ = DRAFT3D_POPEN(command.c_str(), "wb");
+    pipe_ = MINICAD_POPEN(command.c_str(), "wb");
 #else
-    pipe_ = DRAFT3D_POPEN(command.c_str(), "w");
+    pipe_ = MINICAD_POPEN(command.c_str(), "w");
 #endif
     if (pipe_ == nullptr) {
         throw std::runtime_error("could not start ffmpeg; is it on PATH?");
@@ -230,7 +230,7 @@ FrameRecorder::FrameRecorder(const std::string& outputPath, int width, int heigh
 
 FrameRecorder::~FrameRecorder() {
     if (pipe_ != nullptr) {
-        DRAFT3D_PCLOSE(pipe_);
+        MINICAD_PCLOSE(pipe_);
     }
 }
 
@@ -270,4 +270,4 @@ void FrameRecorder::captureFramebuffer(int framebufferWidth, int framebufferHeig
     std::fwrite(frame_.data(), 1, frame_.size(), pipe_);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

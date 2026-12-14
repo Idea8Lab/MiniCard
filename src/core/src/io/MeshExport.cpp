@@ -1,4 +1,4 @@
-#include "draft3d/io/MeshExport.hpp"
+#include "minicad/io/MeshExport.hpp"
 
 #include <algorithm>
 #include <array>
@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -50,7 +50,7 @@ std::size_t exportableTriangleCount(const Scene& scene) {
 void exportObj(std::ostream& out, const Scene& scene) {
     out.imbue(std::locale::classic());
     out << std::setprecision(std::numeric_limits<float>::max_digits10);
-    out << "# Exported by Draft3D\n";
+    out << "# Exported by MiniCad\n";
 
     std::size_t vertexBase = 1;
     std::size_t normalBase = 1;
@@ -105,7 +105,7 @@ void exportStl(std::ostream& out, const Scene& scene) {
     }
 
     std::array<char, 80> header{};
-    const std::string title = "Draft3D binary STL";
+    const std::string title = "MiniCad binary STL";
     std::copy(title.begin(), title.end(), header.begin());
     out.write(header.data(), header.size());
     writeU32(out, static_cast<std::uint32_t>(triangles));
@@ -145,4 +145,4 @@ void exportScene(const std::filesystem::path& path, const Scene& scene, ExportFo
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

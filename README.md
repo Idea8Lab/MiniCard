@@ -1,12 +1,12 @@
-# Draft3D
+# MiniCad
 
 A parametric 3D drawing application written in modern C++20. You draw boxes, spheres, cylinders, cones, tori and polylines directly on a snapping work plane. You can then select, move and edit them, with full undo/redo. Scenes save to a text format and export to OBJ or binary STL.
 
 The geometry, scene, tools and I/O live in a GPU-free core library with 83 unit tests. The desktop front end is a thin layer on GLFW, OpenGL 3.3 and Dear ImGui.
 
-![Draft3D feature tour](docs/images/demo.gif)
+![MiniCad feature tour](docs/images/demo.gif)
 
-*The GIF above was recorded by the app itself: `draft3d --record demo.mp4` plays a scripted tour through the real input pipeline.*
+*The GIF above was recorded by the app itself: `minicad --record demo.mp4` plays a scripted tour through the real input pipeline.*
 
 ![Main window](docs/images/hero.png)
 
@@ -18,7 +18,7 @@ The geometry, scene, tools and I/O live in a GPU-free core library with 83 unit 
 - **Undo/redo for everything**: creation, deletion, gizmo moves, property edits and visibility toggles all go through one command stack, which also tracks unsaved changes.
 - **Measurements**: world-space triangle count, surface area, volume (divergence theorem), watertightness check and bounding size.
 - **Camera**: orbit, pan and zoom, perspective and orthographic projection, standard views, and frame selection.
-- **Files**: a human-readable `.draft3d` scene format whose parser reports line numbers on error, plus Wavefront OBJ and binary STL export.
+- **Files**: a human-readable `.minicad` scene format whose parser reports line numbers on error, plus Wavefront OBJ and binary STL export.
 
 | Drawing a box (height step) | Moving along an axis |
 | --- | --- |
@@ -34,18 +34,18 @@ You need CMake 3.25+ and a C++20 compiler (Clang 16+, GCC 12+ or MSVC 2022). GLF
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-./build/src/app/draft3d                  # opens the sample scene
-./build/src/app/draft3d my-scene.draft3d
+./build/src/app/minicad                  # opens the sample scene
+./build/src/app/minicad my-scene.minicad
 ```
 
 On Linux, install the X11 and GL headers first (`sudo apt install xorg-dev libgl1-mesa-dev`).
 
 | CMake option | Default | Purpose |
 | --- | --- | --- |
-| `DRAFT3D_BUILD_APP` | `ON` | Build the desktop app (off = core library and tests only) |
-| `DRAFT3D_BUILD_TESTS` | `ON` | Build the GoogleTest suite |
-| `DRAFT3D_WARNINGS_AS_ERRORS` | `OFF` | `-Werror` / `/WX` |
-| `DRAFT3D_SANITIZE` | `OFF` | AddressSanitizer + UndefinedBehaviorSanitizer |
+| `MINICAD_BUILD_APP` | `ON` | Build the desktop app (off = core library and tests only) |
+| `MINICAD_BUILD_TESTS` | `ON` | Build the GoogleTest suite |
+| `MINICAD_WARNINGS_AS_ERRORS` | `OFF` | `-Werror` / `/WX` |
+| `MINICAD_SANITIZE` | `OFF` | AddressSanitizer + UndefinedBehaviorSanitizer |
 
 Command-line flags: `--screenshot out.bmp` renders a few frames, saves the window and exits. `--select NAME` selects an object on startup. `--record out.mp4` plays the scripted tour and records it (needs `ffmpeg` on `PATH`).
 
@@ -72,15 +72,15 @@ On macOS, use Cmd instead of Ctrl.
 ## Architecture
 
 ```
-src/core   (draft3d_core: pure C++20, no GPU or windowing dependencies)
+src/core   (minicad_core: pure C++20, no GPU or windowing dependencies)
   math/      Vec, Mat4 (Gauss-Jordan inverse with partial pivoting), Quat, Ray/Plane/Aabb, intersections
   geometry/  Mesh (area, volume, closed-manifold check), primitive generators
   scene/     Shape (std::variant of parametric shapes), Entity, Scene (ray picking), Selection
   edit/      Command pattern (add/remove/replace/composite), CommandStack, WorkPlane snapping
   view/      OrbitCamera (Z-up, perspective/ortho, screen rays and projection)
   tools/     Tool interface, SelectTool (picking + gizmo), PrimitiveTool, PolylineTool
-  io/        .draft3d reader/writer, OBJ and binary STL export
-src/app    (draft3d executable)
+  io/        .minicad reader/writer, OBJ and binary STL export
+src/app    (minicad executable)
   gl/        Hand-written OpenGL loader (X-macro function table resolved through glfwGetProcAddress)
   render/    RAII shader/buffer wrappers, Renderer (mesh cache keyed by entity revision), screenshots
   ui/        Application (window, input routing, actions), ImGui panels, scripted demo recorder
@@ -108,7 +108,7 @@ Property edits in the panel are applied live. When the widget is released, the e
 ## Scene file format
 
 ```
-draft3d 1
+minicad 1
 
 entity "Base Plate"
   color 0.56 0.6 0.66

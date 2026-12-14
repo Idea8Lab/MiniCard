@@ -1,10 +1,10 @@
-#include "draft3d/tools/PolylineTool.hpp"
+#include "minicad/tools/PolylineTool.hpp"
 
 #include <cstdio>
 #include <memory>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -113,4 +113,4 @@ void PolylineTool::buildOverlay(const ToolContext& ctx, Overlay& overlay) const 
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

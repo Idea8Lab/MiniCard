@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -115,4 +115,4 @@ void LineBuffer::draw() const {
     gl::BindVertexArray(0);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -5,7 +5,7 @@
 #include <string>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -90,4 +90,4 @@ void ShaderProgram::set(const char* name, Vec4 value) const {
 
 void ShaderProgram::set(const char* name, float value) const { gl::Uniform1f(location(name), value); }
 
-}  // namespace draft3d
+}  // namespace minicad

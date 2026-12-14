@@ -1,9 +1,9 @@
-#include "draft3d/math/Quat.hpp"
+#include "minicad/math/Quat.hpp"
 
 #include <algorithm>
 #include <cmath>
 
-namespace draft3d {
+namespace minicad {
 
 Quat Quat::fromAxisAngle(Vec3 axis, float angleRadians) {
     const Vec3 a = normalize(axis);
@@ -97,4 +97,4 @@ Quat slerp(const Quat& a, const Quat& b, float t) {
     return {a.x * wa + end.x * wb, a.y * wa + end.y * wb, a.z * wa + end.z * wb, a.w * wa + end.w * wb};
 }
 
-}  // namespace draft3d
+}  // namespace minicad

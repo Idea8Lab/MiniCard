@@ -26,7 +26,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ninja-build xorg-dev libgl1-mesa-dev
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDRAFT3D_WARNINGS_AS_ERRORS=${{ matrix.werror }}
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMINICAD_WARNINGS_AS_ERRORS=${{ matrix.werror }}
 
       - name: Build
         run: cmake --build build --config Release --parallel
@@ -44,7 +44,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ninja-build
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DDRAFT3D_BUILD_APP=OFF -DDRAFT3D_SANITIZE=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DMINICAD_BUILD_APP=OFF -DMINICAD_SANITIZE=ON
 
       - name: Build
         run: cmake --build build --parallel

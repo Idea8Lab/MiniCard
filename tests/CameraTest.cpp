@@ -1,7 +1,7 @@
 #include "TestHelpers.hpp"
-#include "draft3d/view/OrbitCamera.hpp"
+#include "minicad/view/OrbitCamera.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 constexpr Vec2 kViewport{1280.0f, 720.0f};
@@ -86,4 +86,4 @@ TEST(OrbitCameraTest, ZoomIsClamped) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

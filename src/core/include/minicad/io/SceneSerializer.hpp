@@ -6,11 +6,11 @@
 #include <string>
 #include <string_view>
 
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
-inline constexpr std::string_view kSceneExtension = ".draft3d";
+inline constexpr std::string_view kSceneExtension = ".minicad";
 inline constexpr int kSceneFormatVersion = 1;
 
 class ParseError : public std::runtime_error {
@@ -28,4 +28,4 @@ Scene readScene(std::istream& in);
 void saveScene(const std::filesystem::path& path, const Scene& scene);
 Scene loadScene(const std::filesystem::path& path);
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,10 +1,10 @@
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -139,4 +139,4 @@ float distancePointSegment(Vec2 p, Vec2 a, Vec2 b) {
     return distance(p, a + ab * t);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,4 +1,4 @@
-#include "draft3d/io/SceneSerializer.hpp"
+#include "minicad/io/SceneSerializer.hpp"
 
 #include <cmath>
 #include <fstream>
@@ -8,7 +8,7 @@
 #include <optional>
 #include <sstream>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -159,7 +159,7 @@ ParseError::ParseError(int line, const std::string& message)
 void writeScene(std::ostream& out, const Scene& scene) {
     out.imbue(std::locale::classic());
     out << std::setprecision(std::numeric_limits<float>::max_digits10);
-    out << "draft3d " << kSceneFormatVersion << '\n';
+    out << "minicad " << kSceneFormatVersion << '\n';
 
     for (const Entity& e : scene.entities()) {
         out << "\nentity " << std::quoted(e.name) << '\n';
@@ -193,9 +193,9 @@ Scene readScene(std::istream& in) {
         }
 
         if (!sawHeader) {
-            const int version = keyword == "draft3d" ? reader.read<int>("format version") : -1;
+            const int version = keyword == "minicad" ? reader.read<int>("format version") : -1;
             if (version != kSceneFormatVersion) {
-                throw ParseError(lineNumber, "not a Draft3D v" + std::to_string(kSceneFormatVersion) + " scene file");
+                throw ParseError(lineNumber, "not a MiniCad v" + std::to_string(kSceneFormatVersion) + " scene file");
             }
             reader.expectEnd();
             sawHeader = true;
@@ -279,4 +279,4 @@ Scene loadScene(const std::filesystem::path& path) {
     return readScene(in);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

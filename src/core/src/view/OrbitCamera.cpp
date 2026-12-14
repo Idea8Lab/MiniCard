@@ -1,9 +1,9 @@
-#include "draft3d/view/OrbitCamera.hpp"
+#include "minicad/view/OrbitCamera.hpp"
 
 #include <algorithm>
 #include <cmath>
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -130,4 +130,4 @@ float OrbitCamera::worldUnitsPerPixel(float viewportHeight) const {
     return 2.0f * distance * std::tan(fovY * 0.5f) / viewportHeight;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

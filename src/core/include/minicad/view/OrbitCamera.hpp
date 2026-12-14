@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "draft3d/math/Geometry.hpp"
+#include "minicad/math/Geometry.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 enum class StandardView { Top, Bottom, Front, Back, Right, Left, Iso };
 
@@ -42,4 +42,4 @@ public:
     static constexpr float kMaxDistance = 5000.0f;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

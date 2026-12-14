@@ -1,9 +1,9 @@
 #include <cmath>
 
 #include "TestHelpers.hpp"
-#include "draft3d/geometry/Primitives.hpp"
+#include "minicad/geometry/Primitives.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 float polygonArea(float radius, int segments) {
@@ -94,4 +94,4 @@ TEST(MeshTest, ScaledVolumeScalesByDeterminant) {
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

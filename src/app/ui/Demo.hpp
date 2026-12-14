@@ -10,10 +10,10 @@
 #include <utility>
 #include <vector>
 
-#include "draft3d/math/Vec.hpp"
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/math/Vec.hpp"
+#include "minicad/tools/Tool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct DemoHost {
     std::function<Vec2(Vec3)> worldToWindow;
@@ -89,4 +89,4 @@ private:
     std::vector<unsigned char> frame_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -4,9 +4,9 @@
 #include <cstddef>
 #include <optional>
 
-#include "draft3d/math/Vec.hpp"
+#include "minicad/math/Vec.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class Mat4 {
 public:
@@ -47,4 +47,4 @@ private:
 
 bool approxEqual(const Mat4& a, const Mat4& b, float epsilon = 1e-5f);
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,9 +1,9 @@
 #include <sstream>
 
 #include "TestHelpers.hpp"
-#include "draft3d/io/SceneSerializer.hpp"
+#include "minicad/io/SceneSerializer.hpp"
 
-namespace draft3d {
+namespace minicad {
 namespace {
 
 Scene sampleScene() {
@@ -51,20 +51,20 @@ TEST(SerializerTest, RoundTripPreservesEveryField) {
 }
 
 TEST(SerializerTest, IgnoresCommentsAndBlankLines) {
-    const Scene scene = parse("# saved by hand\n\ndraft3d 1\n\n# a box\nentity \"A\"\n  box 1 2 3\nend\n");
+    const Scene scene = parse("# saved by hand\n\nminicad 1\n\n# a box\nentity \"A\"\n  box 1 2 3\nend\n");
     ASSERT_EQ(scene.size(), 1u);
     EXPECT_EQ(std::get<BoxShape>(scene.entities()[0].shape()).size, (Vec3{1, 2, 3}));
 }
 
 TEST(SerializerTest, RejectsWrongHeader) {
-    EXPECT_THROW(parse("draft3d 2\n"), ParseError);
+    EXPECT_THROW(parse("minicad 2\n"), ParseError);
     EXPECT_THROW(parse("solid cube\n"), ParseError);
     EXPECT_THROW(parse(""), ParseError);
 }
 
 TEST(SerializerTest, ReportsLineNumbers) {
     try {
-        parse("draft3d 1\nentity \"A\"\n  box 1 1 1\n  colour 1 0 0\nend\n");
+        parse("minicad 1\nentity \"A\"\n  box 1 1 1\n  colour 1 0 0\nend\n");
         FAIL() << "expected a ParseError";
     } catch (const ParseError& error) {
         EXPECT_EQ(error.line(), 4);
@@ -73,20 +73,20 @@ TEST(SerializerTest, ReportsLineNumbers) {
 }
 
 TEST(SerializerTest, RejectsInvalidShapes) {
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  sphere -1 16 8\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  sphere 1 2 8\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  polyline 0 1 0 0 0\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  box 1 1\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  box 1 1 1 1\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  sphere -1 16 8\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  sphere 1 2 8\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  polyline 0 1 0 0 0\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  box 1 1\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  box 1 1 1 1\nend\n"), ParseError);
 }
 
 TEST(SerializerTest, RejectsStructuralErrors) {
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  box 1 1 1\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nbox 1 1 1\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\n  box 1 1 1\n  sphere 1 8 8\nend\n"), ParseError);
-    EXPECT_THROW(parse("draft3d 1\nentity \"A\"\nentity \"B\"\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  box 1 1 1\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nbox 1 1 1\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\n  box 1 1 1\n  sphere 1 8 8\nend\n"), ParseError);
+    EXPECT_THROW(parse("minicad 1\nentity \"A\"\nentity \"B\"\n"), ParseError);
 }
 
 }  // namespace
-}  // namespace draft3d
+}  // namespace minicad

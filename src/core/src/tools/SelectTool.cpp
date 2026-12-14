@@ -1,4 +1,4 @@
-#include "draft3d/tools/SelectTool.hpp"
+#include "minicad/tools/SelectTool.hpp"
 
 #include <array>
 #include <cmath>
@@ -6,9 +6,9 @@
 #include <memory>
 #include <utility>
 
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -205,4 +205,4 @@ void SelectTool::buildOverlay(const ToolContext& ctx, Overlay& overlay) const {
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

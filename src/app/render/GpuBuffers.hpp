@@ -2,11 +2,11 @@
 
 #include <span>
 
-#include "draft3d/geometry/Mesh.hpp"
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/geometry/Mesh.hpp"
+#include "minicad/tools/Tool.hpp"
 #include "gl/Gl.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class VertexArray {
 public:
@@ -40,4 +40,4 @@ public:
     void draw() const;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

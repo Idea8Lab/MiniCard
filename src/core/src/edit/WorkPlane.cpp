@@ -1,10 +1,10 @@
-#include "draft3d/edit/WorkPlane.hpp"
+#include "minicad/edit/WorkPlane.hpp"
 
 #include <cmath>
 
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -33,4 +33,4 @@ std::optional<Vec3> WorkPlane::pointUnder(const Ray& ray) const {
     return snap(hit);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

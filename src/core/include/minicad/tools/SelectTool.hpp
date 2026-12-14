@@ -2,9 +2,9 @@
 
 #include <vector>
 
-#include "draft3d/tools/Tool.hpp"
+#include "minicad/tools/Tool.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 class SelectTool final : public Tool {
 public:
@@ -36,4 +36,4 @@ private:
     std::vector<Entity> dragStart_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -5,15 +5,15 @@
 #include <unordered_map>
 #include <vector>
 
-#include "draft3d/edit/WorkPlane.hpp"
-#include "draft3d/scene/Scene.hpp"
-#include "draft3d/scene/Selection.hpp"
-#include "draft3d/tools/Tool.hpp"
-#include "draft3d/view/OrbitCamera.hpp"
+#include "minicad/edit/WorkPlane.hpp"
+#include "minicad/scene/Scene.hpp"
+#include "minicad/scene/Selection.hpp"
+#include "minicad/tools/Tool.hpp"
+#include "minicad/view/OrbitCamera.hpp"
 #include "render/GpuBuffers.hpp"
 #include "render/Shader.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct RenderSettings {
     bool showGrid = true;
@@ -77,4 +77,4 @@ private:
     Vec3 gridCenter_;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

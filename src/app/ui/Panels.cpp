@@ -12,7 +12,7 @@
 
 #include "ui/Application.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -671,4 +671,4 @@ void Application::drawDemoOverlay() {
     draw->AddPolyline(outline, 7, IM_COL32(0, 0, 0, 255), ImDrawFlags_Closed, 1.4f * uiScale_);
 }
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -7,19 +7,19 @@
 #include <optional>
 #include <string>
 
-#include "draft3d/edit/CommandStack.hpp"
-#include "draft3d/edit/WorkPlane.hpp"
-#include "draft3d/io/MeshExport.hpp"
-#include "draft3d/scene/Scene.hpp"
-#include "draft3d/scene/Selection.hpp"
-#include "draft3d/tools/Tool.hpp"
-#include "draft3d/view/OrbitCamera.hpp"
+#include "minicad/edit/CommandStack.hpp"
+#include "minicad/edit/WorkPlane.hpp"
+#include "minicad/io/MeshExport.hpp"
+#include "minicad/scene/Scene.hpp"
+#include "minicad/scene/Selection.hpp"
+#include "minicad/tools/Tool.hpp"
+#include "minicad/view/OrbitCamera.hpp"
 #include "render/Renderer.hpp"
 #include "ui/Demo.hpp"
 
 struct GLFWwindow;
 
-namespace draft3d {
+namespace minicad {
 
 struct LaunchOptions {
     std::optional<std::filesystem::path> sceneFile;
@@ -152,4 +152,4 @@ private:
     std::array<Vec2, 7> toolButtonCenters_{};
 };
 
-}  // namespace draft3d
+}  // namespace minicad

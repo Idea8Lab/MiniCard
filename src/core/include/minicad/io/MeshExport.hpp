@@ -4,9 +4,9 @@
 #include <filesystem>
 #include <iosfwd>
 
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 enum class ExportFormat { Obj, Stl };
 
@@ -17,4 +17,4 @@ void exportScene(const std::filesystem::path& path, const Scene& scene, ExportFo
 
 std::size_t exportableTriangleCount(const Scene& scene);
 
-}  // namespace draft3d
+}  // namespace minicad

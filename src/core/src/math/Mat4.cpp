@@ -1,9 +1,9 @@
-#include "draft3d/math/Mat4.hpp"
+#include "minicad/math/Mat4.hpp"
 
 #include <cmath>
 #include <utility>
 
-namespace draft3d {
+namespace minicad {
 
 Mat4 Mat4::translation(Vec3 offset) {
     Mat4 m;
@@ -193,4 +193,4 @@ bool approxEqual(const Mat4& a, const Mat4& b, float epsilon) {
     return true;
 }
 
-}  // namespace draft3d
+}  // namespace minicad

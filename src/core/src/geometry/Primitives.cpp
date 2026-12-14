@@ -1,10 +1,10 @@
-#include "draft3d/geometry/Primitives.hpp"
+#include "minicad/geometry/Primitives.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
 
-namespace draft3d::primitives {
+namespace minicad::primitives {
 
 namespace {
 
@@ -182,4 +182,4 @@ Mesh torus(float majorRadius, float minorRadius, int segments, int sides) {
     return mesh;
 }
 
-}  // namespace draft3d::primitives
+}  // namespace minicad::primitives

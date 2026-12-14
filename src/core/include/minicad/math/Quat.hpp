@@ -1,9 +1,9 @@
 #pragma once
 
-#include "draft3d/math/Mat4.hpp"
-#include "draft3d/math/Vec.hpp"
+#include "minicad/math/Mat4.hpp"
+#include "minicad/math/Vec.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct Quat {
     float x = 0.0f;
@@ -27,4 +27,4 @@ struct Quat {
 
 Quat slerp(const Quat& a, const Quat& b, float t);
 
-}  // namespace draft3d
+}  // namespace minicad

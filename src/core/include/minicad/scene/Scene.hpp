@@ -7,9 +7,9 @@
 #include <string_view>
 #include <vector>
 
-#include "draft3d/scene/Entity.hpp"
+#include "minicad/scene/Entity.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 struct PickHit {
     EntityId id = kNoEntity;
@@ -46,4 +46,4 @@ private:
     EntityId nextId_ = 1;
 };
 
-}  // namespace draft3d
+}  // namespace minicad

@@ -1,12 +1,12 @@
-#include "draft3d/scene/Scene.hpp"
+#include "minicad/scene/Scene.hpp"
 
 #include <algorithm>
 #include <stdexcept>
 #include <utility>
 
-#include "draft3d/math/Intersect.hpp"
+#include "minicad/math/Intersect.hpp"
 
-namespace draft3d {
+namespace minicad {
 
 namespace {
 
@@ -159,4 +159,4 @@ std::string Scene::uniqueName(std::string_view base) const {
     }
 }
 
-}  // namespace draft3d
+}  // namespace minicad

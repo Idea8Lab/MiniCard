@@ -4,12 +4,12 @@
 #include <string>
 
 #if defined(_WIN32)
-#define DRAFT3D_GLAPI __stdcall
+#define MINICAD_GLAPI __stdcall
 #else
-#define DRAFT3D_GLAPI
+#define MINICAD_GLAPI
 #endif
 
-namespace draft3d::gl {
+namespace minicad::gl {
 
 using GLenum = unsigned int;
 using GLuint = unsigned int;
@@ -64,7 +64,7 @@ inline constexpr GLenum kCompileStatus = 0x8B81;
 inline constexpr GLenum kLinkStatus = 0x8B82;
 inline constexpr GLenum kInfoLogLength = 0x8B84;
 
-#define DRAFT3D_GL_FUNCTIONS(X)                                                             \
+#define MINICAD_GL_FUNCTIONS(X)                                                             \
     X(void, Viewport, GLint, GLint, GLsizei, GLsizei)                                       \
     X(void, ClearColor, GLfloat, GLfloat, GLfloat, GLfloat)                                 \
     X(void, Clear, GLbitfield)                                                              \
@@ -108,15 +108,15 @@ inline constexpr GLenum kInfoLogLength = 0x8B84;
     X(void, PixelStorei, GLenum, GLint)                                                     \
     X(void, ReadPixels, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void*)
 
-#define DRAFT3D_GL_DECLARE(ret, name, ...)                    \
-    using Pfn##name = ret(DRAFT3D_GLAPI*)(__VA_ARGS__);      \
+#define MINICAD_GL_DECLARE(ret, name, ...)                    \
+    using Pfn##name = ret(MINICAD_GLAPI*)(__VA_ARGS__);      \
     extern Pfn##name name;
-DRAFT3D_GL_FUNCTIONS(DRAFT3D_GL_DECLARE)
-#undef DRAFT3D_GL_DECLARE
+MINICAD_GL_FUNCTIONS(MINICAD_GL_DECLARE)
+#undef MINICAD_GL_DECLARE
 
 using ProcAddress = void (*)();
 using ProcLoader = ProcAddress (*)(const char*);
 
 bool load(ProcLoader loader, std::string& missingFunction);
 
-}  // namespace draft3d::gl
+}  // namespace minicad::gl

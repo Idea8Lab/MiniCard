@@ -4,7 +4,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace draft3d {
+namespace minicad {
 
 inline constexpr float kPi = std::numbers::pi_v<float>;
 
@@ -111,4 +111,4 @@ struct Vec4 {
     friend constexpr bool operator==(Vec4, Vec4) = default;
 };
 
-}  // namespace draft3d
+}  // namespace minicad
