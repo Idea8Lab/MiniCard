@@ -36,13 +36,11 @@ if(MINICAD_BUILD_APP)
   target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS)
   target_link_libraries(imgui PUBLIC glfw)
 
-  if(MINICAD_BUILD_SOLAR_DEMO)
-    FetchContent_Declare(stb
-      URL https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h
-      URL_HASH SHA256=dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020
-      DOWNLOAD_NO_EXTRACT TRUE)
-    FetchContent_MakeAvailable(stb)
-  endif()
+  FetchContent_Declare(stb
+    URL https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h
+    URL_HASH SHA256=dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020
+    DOWNLOAD_NO_EXTRACT TRUE)
+  FetchContent_MakeAvailable(stb)
 endif()
 
 if(MINICAD_BUILD_TESTS)

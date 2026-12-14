@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdio>
 #include <stdexcept>
 
@@ -93,6 +94,26 @@ DemoScript& DemoScript::key(ImGuiKeyChord chord) {
 
 DemoScript& DemoScript::run(std::function<void(const DemoHost&)> action) {
     return add({1, [action = std::move(action)](DemoScript& s) { action(s.host_); }, nullptr});
+}
+
+DemoScript& DemoScript::animate(int frames, std::function<void(const DemoHost&, float)> update) {
+    return add({frames, nullptr, [update = std::move(update)](DemoScript& s, float t) { update(s.host_, easeInOut(t)); }});
+}
+
+DemoScript& DemoScript::cameraTo(std::function<CameraPose(const DemoHost&)> goal, int frames) {
+    auto from = std::make_shared<CameraPose>();
+    auto to = std::make_shared<CameraPose>();
+    return add({frames,
+                [=](DemoScript& s) {
+                    *from = s.host_.cameraPose();
+                    *to = goal(s.host_);
+                },
+                [=](DemoScript& s, float t) {
+                    const float k = easeInOut(t);
+                    s.host_.setCamera({lerp(from->target, to->target, k), std::lerp(from->distance, to->distance, k),
+                                       std::lerp(from->yawDegrees, to->yawDegrees, k),
+                                       std::lerp(from->pitchDegrees, to->pitchDegrees, k)});
+                }});
 }
 
 bool DemoScript::advance() {
@@ -219,26 +240,32 @@ std::unique_ptr<DemoScript> DemoScript::makeSolarBuild(DemoHost host) {
         float x;
         float radius;
         Vec3 color;
+        const char* texture;
+        float targetX;
+        const char* distance;
     };
     constexpr std::array<Body, 9> kBodies{{
-        {"Sun", -9.5f, 2.5f, {1.00f, 0.62f, 0.18f}},
-        {"Mercury", -5.5f, 0.5f, {0.55f, 0.53f, 0.50f}},
-        {"Venus", -4.0f, 0.5f, {0.88f, 0.76f, 0.52f}},
-        {"Earth", -2.5f, 0.5f, {0.24f, 0.45f, 0.80f}},
-        {"Mars", -1.0f, 0.5f, {0.80f, 0.38f, 0.20f}},
-        {"Jupiter", 1.5f, 1.5f, {0.80f, 0.66f, 0.52f}},
-        {"Saturn", 5.0f, 1.5f, {0.85f, 0.76f, 0.52f}},
-        {"Uranus", 8.0f, 1.0f, {0.62f, 0.86f, 0.90f}},
-        {"Neptune", 10.5f, 1.0f, {0.28f, 0.44f, 0.88f}},
+        {"Sun", -12.0f, 2.5f, {1.00f, 0.62f, 0.18f}, "2k_sun.jpg", -12.0f, ""},
+        {"Mercury", -8.5f, 0.5f, {0.55f, 0.53f, 0.50f}, "2k_mercury.jpg", -8.5f, ""},
+        {"Venus", -7.0f, 0.5f, {0.88f, 0.76f, 0.52f}, "2k_venus_atmosphere.jpg", -7.0f, ""},
+        {"Earth", -5.5f, 0.5f, {0.24f, 0.45f, 0.80f}, "2k_earth_daymap.jpg", -5.5f, ""},
+        {"Mars", -4.0f, 0.5f, {0.80f, 0.38f, 0.20f}, "2k_mars.jpg", -4.0f, ""},
+        {"Jupiter", -1.5f, 1.5f, {0.80f, 0.66f, 0.52f}, "2k_jupiter.jpg", 1.0f, "5.2 AU"},
+        {"Saturn", 2.0f, 1.5f, {0.85f, 0.76f, 0.52f}, "2k_saturn.jpg", 5.5f, "9.5 AU"},
+        {"Uranus", 5.0f, 1.0f, {0.62f, 0.86f, 0.90f}, "2k_uranus.jpg", 11.0f, "19 AU"},
+        {"Neptune", 7.5f, 1.0f, {0.28f, 0.44f, 0.88f}, "2k_neptune.jpg", 16.5f, "30 AU"},
     }};
+    const CameraPose rowShot{{-3.0f, 0.0f, 1.0f}, 31.0f, -90.0f, 20.0f};
+    const CameraPose spreadShot{{2.5f, 0.0f, 1.0f}, 47.0f, -90.0f, 24.0f};
 
     auto demo = std::make_unique<DemoScript>(std::move(host));
     auto& s = *demo;
     const auto center = [](const DemoHost& h) { return h.viewportCenter(); };
+    const auto pose = [](CameraPose p) { return [p](const DemoHost&) { return p; }; };
 
-    s.run([](const DemoHost& h) {
+    s.run([rowShot](const DemoHost& h) {
          h.resetScene();
-         h.setCamera({-0.25f, 0.0f, 1.0f}, 31.0f, -82.0f, 20.0f);
+         h.setCamera(rowShot);
      })
         .moveTo(center, 1)
         .caption("Building a solar system in MiniCad: start with nine spheres")
@@ -248,23 +275,72 @@ std::unique_ptr<DemoScript> DemoScript::makeSolarBuild(DemoHost host) {
 
     for (const Body& body : kBodies) {
         const Vec3 middle{body.x, 0.0f, 0.0f};
-        s.caption(std::string("Sphere tool: ") + body.name)
-            .moveToWorld(middle, 16)
+        s.caption(std::string("Sphere tool: ") + body.name + ", click the center, then drag out the radius")
+            .moveToWorld(middle, 22)
             .click()
-            .moveToWorld(middle + Vec3{body.radius, 0.0f, 0.0f}, 14)
+            .wait(6)
+            .moveToWorld(middle + Vec3{body.radius, 0.0f, 0.0f}, 26)
             .click()
             .run([name = std::string(body.name), color = body.color](const DemoHost& h) {
                 h.styleSelection(name, color);
             })
-            .wait(6);
+            .wait(14);
     }
 
-    s.caption("Nine parametric spheres. Next: real textures and real orbits")
+    s.caption("Texture each sphere: select it, then pick an image from the Texture list")
         .moveToTool(ToolKind::Select, 30)
         .click()
-        .moveTo(center, 20)
-        .drag([](const DemoHost& h) { return h.viewportCenter() + Vec2{150.0f, -40.0f}; }, 70, 1)
-        .wait(50);
+        .wait(30);
+
+    for (const Body& body : kBodies) {
+        const Vec3 middle{body.x, 0.0f, body.radius};
+        const std::string file = body.texture;
+        s.caption(std::string(body.name) + ": Texture > " + file)
+            .cameraTo(pose({middle, body.radius * 6.5f, -90.0f, 16.0f}), 40)
+            .moveToWorld(middle, 20)
+            .click()
+            .wait(8)
+            .moveTo([](const DemoHost& h) { return h.textureCombo(); }, 24)
+            .click()
+            .wait(12)
+            .moveTo([file](const DemoHost& h) { return h.textureItem(file); }, 22)
+            .wait(6)
+            .click()
+            .wait(10)
+            .moveToWorld(middle + Vec3{0.0f, 0.0f, body.radius * 1.9f}, 22)
+            .click()
+            .wait(34);
+    }
+
+    s.caption("Nine textured spheres")
+        .cameraTo(pose(rowShot), 50)
+        .wait(30)
+        .caption("Square-root scale: the inner planets fit, the giants need room")
+        .cameraTo(pose(spreadShot), 50)
+        .wait(10);
+
+    const auto grabX = [](const DemoHost& h) { return lerp(h.selectionCenter(), h.gizmoHandle(0), 0.45f); };
+    for (auto body = kBodies.rbegin(); body != kBodies.rend(); ++body) {
+        const float offset = body->targetX - body->x;
+        if (offset == 0.0f) {
+            continue;
+        }
+        s.caption(std::string(body->name) + ": select it, then drag the X arrow out to " + body->distance)
+            .moveToWorld({body->x, 0.0f, body->radius}, 28)
+            .click()
+            .wait(14)
+            .moveTo([grabX](const DemoHost& h) { return h.worldToWindow(grabX(h)); }, 22)
+            .wait(10)
+            .drag([grabX, offset](const DemoHost& h) { return h.worldToWindow(grabX(h) + Vec3{offset, 0.0f, 0.0f}); },
+                  55)
+            .wait(16);
+    }
+
+    s.caption("Nine spheres at square-root distances. Next: real orbits")
+        .moveToWorld({2.5f, 7.0f, 0.0f}, 30)
+        .click()
+        .moveTo(center, 25)
+        .wait(45);
     return demo;
 }
 

@@ -30,6 +30,7 @@ public:
     std::string name;
     Transform transform;
     Vec3 color{0.72f, 0.74f, 0.78f};
+    std::string texture;
     bool visible = true;
 
     const Shape& shape() const { return shape_; }

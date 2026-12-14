@@ -38,6 +38,10 @@ constexpr float kHoldSeconds = 0.35f;
 constexpr float kWipeShotSeconds = kHopSeconds + kWipeSeconds + kHoldSeconds;
 constexpr double kRevealDaysPerSecond = 0.04;
 constexpr float kRevealPhase = 50.0f;
+constexpr float kRowSeconds = 3.0f;
+constexpr float kSwingSeconds = 4.5f;
+constexpr float kOrbitCloseSeconds = 1.3f;
+constexpr float kSwingShotSeconds = kSwingSeconds + kOrbitCloseSeconds + 0.4f;
 
 constexpr std::array<const char*, 6> kFontCandidates{
     "/System/Library/Fonts/Supplemental/Arial.ttf",
@@ -53,6 +57,37 @@ constexpr std::array<ImU32, kBodyCount> kLabelColors{
     IM_COL32(130, 185, 255, 255), IM_COL32(245, 140, 95, 255),  IM_COL32(225, 195, 160, 255),
     IM_COL32(235, 215, 160, 255), IM_COL32(160, 225, 240, 255), IM_COL32(120, 160, 255, 255),
 };
+
+Vec3 pointAlong(const std::vector<Vec3>& path, std::size_t start, float steps) {
+    const std::size_t samples = path.size() - 1;
+    const auto whole = static_cast<std::size_t>(steps);
+    const Vec3 a = path[(start + whole) % samples];
+    const Vec3 b = path[(start + whole + 1) % samples];
+    return lerp(a, b, steps - static_cast<float>(whole));
+}
+
+std::size_t nearestSample(const std::vector<Vec3>& path, Vec3 point) {
+    std::size_t best = 0;
+    for (std::size_t i = 1; i + 1 < path.size(); ++i) {
+        if (length(path[i] - point) < length(path[best] - point)) {
+            best = i;
+        }
+    }
+    return best;
+}
+
+std::size_t sampleAtAngle(const std::vector<Vec3>& path, float angle) {
+    std::size_t best = 0;
+    float bestError = 10.0f;
+    for (std::size_t i = 0; i + 1 < path.size(); ++i) {
+        const float error = std::abs(std::remainder(std::atan2(path[i].y, path[i].x) - angle, 2.0f * kPi));
+        if (error < bestError) {
+            bestError = error;
+            best = i;
+        }
+    }
+    return best;
+}
 
 Vec3 toDisplay(Vec3 au) {
     const float distanceAu = length(au);
@@ -97,22 +132,14 @@ TourShot wipeShot(int focus, int slot, const char* caption, float distance = 0.0
 
 std::vector<TourShot> makeTour() {
     return {
-        {Sun, kOverviewDistance, 32.0f, 3.0f, 3.2f, 0.25,
-         "minicad_solar puts each sphere on its real orbit, still untextured", -1, 0.0f},
-        {Sun, kOverviewDistance, 32.0f, 3.0f, kWipeSeconds + kHoldSeconds, 0.25, "Starfield: 2k_stars_milky_way.jpg",
-         kStarsSlot, 0.0f},
-        wipeShot(Sun, Sun, "Sun: 2k_sun.jpg", 19.0f),
-        wipeShot(Mercury, Mercury, "Mercury: 2k_mercury.jpg"),
-        wipeShot(Venus, Venus, "Venus: 2k_venus_atmosphere.jpg"),
-        wipeShot(Earth, Earth, "Earth: 2k_earth_daymap.jpg"),
+        {Sun, kOverviewDistance, 32.0f, 2.0f, kRowSeconds, 0.25,
+         "minicad_solar loads the nine textured spheres, still in a row", -1, 0.0f},
+        {Sun, kOverviewDistance, 32.0f, 3.0f, kSwingShotSeconds, 0.25,
+         "Each planet travels along its real orbit to where it is today", -1, 0.0f, -1.0f, true},
+        {Sun, kOverviewDistance, 32.0f, 3.0f, kWipeSeconds + kHoldSeconds, 0.25, "", kStarsSlot, 0.0f},
         wipeShot(Earth, kEarthNightSlot, "Earth night side: 2k_earth_nightmap.jpg", 0.0f, 150.0f),
         wipeShot(Earth, kEarthCloudsSlot, "Earth clouds: 2k_earth_clouds.jpg"),
-        wipeShot(Mars, Mars, "Mars: 2k_mars.jpg"),
-        wipeShot(Jupiter, Jupiter, "Jupiter: 2k_jupiter.jpg"),
-        wipeShot(Saturn, Saturn, "Saturn: 2k_saturn.jpg", 0.0f, 35.0f),
         wipeShot(Saturn, kSaturnRingSlot, "Saturn's rings: 2k_saturn_ring_alpha.png", 0.0f, 35.0f),
-        wipeShot(Uranus, Uranus, "Uranus: 2k_uranus.jpg"),
-        wipeShot(Neptune, Neptune, "Neptune: 2k_neptune.jpg"),
         {Sun, kOverviewDistance, 32.0f, 4.0f, 6.0f, 0.5,
          "The Sun and eight planets, placed by JPL orbital elements for today's date"},
         {Sun, 72.0f, 24.0f, 7.0f, 6.0f, 1.0, "The inner planets: Mercury, Venus, Earth and Mars"},
@@ -365,6 +392,10 @@ void SolarApp::startTour() {
     showUi_ = false;
 
     reveal_.fill(0.0f);
+    std::fill_n(reveal_.begin(), kBodyCount, 1.0f);
+    rowAngle_ = camera_.yaw + kPi * 0.5f;
+    swing_ = 0.0f;
+    orbitClose_ = 0.0f;
 }
 
 void SolarApp::stopTour() {
@@ -372,6 +403,8 @@ void SolarApp::stopTour() {
     caption_.clear();
     showUi_ = true;
     reveal_.fill(1.0f);
+    swing_ = 1.0f;
+    orbitClose_ = 1.0f;
 }
 
 void SolarApp::advanceTour(float dt) {
@@ -399,6 +432,12 @@ void SolarApp::advanceTour(float dt) {
         camera_.yaw += std::remainder(goal - camera_.yaw, 2.0f * kPi) * std::min(1.0f, dt * 2.5f);
     } else {
         camera_.yaw += toRadians(shot.yawDegreesPerSecond) * dt;
+    }
+
+    if (shot.swing) {
+        const float elapsed = tourElapsed_ + dt;
+        swing_ = smootherStep(elapsed / kSwingSeconds);
+        orbitClose_ = smootherStep((elapsed - kSwingSeconds) / kOrbitCloseSeconds);
     }
 
     if (shot.revealSlot >= 0) {
@@ -483,6 +522,34 @@ void SolarApp::updateStates() {
         for (Vec3& point : path) {
             point = toDisplay(point);
         }
+    }
+    if (swing_ < 1.0f || orbitClose_ < 1.0f) {
+        applyRowLayout();
+    }
+}
+
+void SolarApp::applyRowLayout() {
+    for (std::size_t i = Mercury; i < kBodyCount; ++i) {
+        std::vector<Vec3>& path = orbits_[i];
+        if (path.size() < 3) {
+            continue;
+        }
+        const std::size_t samples = path.size() - 1;
+        const std::size_t start = sampleAtAngle(path, rowAngle_);
+        const std::size_t now = nearestSample(path, states_[i].position);
+        const auto span = static_cast<float>((now + samples - start) % samples);
+        const float travelled = span * swing_;
+        const Vec3 offTrack = states_[i].position - path[now];
+        states_[i].position = pointAlong(path, start, travelled) + offTrack * swing_;
+
+        const float trail = travelled + (static_cast<float>(samples) - span) * orbitClose_;
+        std::vector<Vec3> drawn;
+        drawn.reserve(static_cast<std::size_t>(trail) + 2);
+        for (std::size_t step = 0; static_cast<float>(step) <= trail; ++step) {
+            drawn.push_back(path[(start + step) % samples]);
+        }
+        drawn.push_back(pointAlong(path, start, trail));
+        path = std::move(drawn);
     }
 }
 
@@ -710,19 +777,20 @@ void SolarApp::drawPanel() {
 }
 
 void SolarApp::drawCaption() {
-    if (caption_.empty()) {
+    if (caption_.empty() && !tourActive_) {
         return;
     }
     const ImGuiIO& io = ImGui::GetIO();
     ImDrawList* draw = ImGui::GetForegroundDrawList();
-    const float scale = 1.35f;
     ImFont* font = ImGui::GetFont();
-    const float fontSize = ImGui::GetFontSize() * scale;
-    const ImVec2 size = font->CalcTextSizeA(fontSize, io.DisplaySize.x, 0.0f, caption_.c_str());
-    const ImVec2 pos{(io.DisplaySize.x - size.x) * 0.5f, io.DisplaySize.y - size.y - 36.0f};
-    draw->AddRectFilled(ImVec2{pos.x - 16.0f, pos.y - 9.0f}, ImVec2{pos.x + size.x + 16.0f, pos.y + size.y + 9.0f},
-                        IM_COL32(5, 8, 14, 190), 8.0f);
-    draw->AddText(font, fontSize, pos, IM_COL32(235, 238, 245, 255), caption_.c_str());
+    if (!caption_.empty()) {
+        const float fontSize = ImGui::GetFontSize() * 1.35f;
+        const ImVec2 size = font->CalcTextSizeA(fontSize, io.DisplaySize.x, 0.0f, caption_.c_str());
+        const ImVec2 pos{(io.DisplaySize.x - size.x) * 0.5f, io.DisplaySize.y - size.y - 36.0f};
+        draw->AddRectFilled(ImVec2{pos.x - 16.0f, pos.y - 9.0f},
+                            ImVec2{pos.x + size.x + 16.0f, pos.y + size.y + 9.0f}, IM_COL32(5, 8, 14, 190), 8.0f);
+        draw->AddText(font, fontSize, pos, IM_COL32(235, 238, 245, 255), caption_.c_str());
+    }
 
     const CalendarTime time = calendarFromJulianDate(julianDate_);
     char date[32];

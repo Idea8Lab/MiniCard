@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdint>
 #include <filesystem>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -29,6 +30,7 @@ struct LaunchOptions {
     std::optional<std::string> selectName;
     std::optional<std::filesystem::path> recordFile;
     std::string recordScript = "tour";
+    std::filesystem::path textureDirectory;
 };
 
 class Application {
@@ -101,6 +103,8 @@ private:
     void drawPropertiesPanel();
     void drawEntityProperties(Entity& entity);
     void drawShapeProperties(Entity& entity);
+    void drawTextureCombo(Entity& entity);
+    void refreshTextureFiles();
     void drawMeshStats(const Entity& entity);
     void drawStatusBar();
     void drawAxisTriad();
@@ -156,6 +160,11 @@ private:
     std::unique_ptr<DemoScript> demo_;
     std::unique_ptr<FrameRecorder> recorder_;
     std::array<Vec2, 7> toolButtonCenters_{};
+
+    std::filesystem::path textureDirectory_;
+    std::vector<std::string> textureFiles_;
+    Vec2 textureComboCenter_;
+    std::map<std::string, Vec2> textureItemCenters_;
 };
 
 }  // namespace minicad

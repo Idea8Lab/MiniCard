@@ -1,6 +1,6 @@
 # MiniCad
 
-A small 3D CAD app in C++20. Draw boxes, spheres, cylinders, cones, tori and polylines on a snapping grid, move them with a gizmo, edit their parameters, undo/redo everything. Reads and writes AutoCAD DXF, exports OBJ and STL.
+A small 3D CAD app in C++20. Draw boxes, spheres, cylinders, cones, tori and polylines on a snapping grid, move them with a gizmo, edit their parameters, wrap them in image textures, undo/redo everything. Reads and writes AutoCAD DXF, exports OBJ and STL.
 
 <p>
   <a href="../../releases/latest/download/MiniCad-macos.zip"><img src="docs/images/download-mac.svg" alt="Download for Mac" height="56"></a>
@@ -33,7 +33,10 @@ On Linux you need `xorg-dev` and `libgl1-mesa-dev`.
 ```
 minicad [file.minicad | file.dxf]
 minicad --convert in.dxf out.stl      # .minicad, .dxf, .obj, .stl
+minicad --textures DIR                # folder the Texture list reads .jpg and .png files from
 ```
+
+The Texture list defaults to a `textures` folder beside the executable, then to the planet textures the solar demo downloads. Textures are projected spherically around each object's origin and saved with the scene by file name.
 
 ## Controls
 
@@ -53,7 +56,7 @@ DWG isn't supported directly; convert it with the free [ODA File Converter](http
 
 ![Solar system demo](docs/images/solar-system.gif)
 
-`minicad_solar` builds with the app. It starts from nine spheres placed with MiniCad's Sphere tool, wraps them in real planet textures, and puts each one on the orbit it has today, computed from JPL orbital elements. Saturn's rings and Earth's night lights and clouds are rendered too.
+`minicad_solar` builds with the app. It starts from nine spheres that MiniCad places, textures and spaces out, then moves each one along its real orbit to where it is today, computed from JPL orbital elements. Saturn's rings and Earth's night lights and clouds are rendered too.
 
 ```bash
 ./build/demos/solar_system/minicad_solar            # interactive

@@ -8,7 +8,7 @@
 #include <vector>
 
 #include "Ephemeris.hpp"
-#include "Texture.hpp"
+#include "render/Texture.hpp"
 #include "render/Shader.hpp"
 
 namespace minicad::solar {

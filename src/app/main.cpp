@@ -52,10 +52,19 @@ int convert(const std::filesystem::path& input, const std::filesystem::path& out
     return 0;
 }
 
+std::filesystem::path defaultTextureDirectory(const char* program) {
+    std::error_code ignored;
+    const std::filesystem::path beside = std::filesystem::absolute(program, ignored).parent_path() / "textures";
+    if (std::filesystem::is_directory(beside, ignored)) {
+        return beside;
+    }
+    return MINICAD_TEXTURE_DIR;
+}
+
 void printUsage() {
     std::puts(
         "usage: minicad [scene.minicad | drawing.dxf] [--screenshot out.bmp] [--select NAME] [--record demo.mp4]\n"
-        "               [--demo tour|solar]\n"
+        "               [--demo tour|solar] [--textures DIR]\n"
         "       minicad --convert INPUT OUTPUT\n"
         "\n"
         "  scene.minicad        open a saved scene (the sample scene loads otherwise)\n"
@@ -65,7 +74,8 @@ void printUsage() {
         "  --screenshot FILE    render a few frames, save the window as a BMP and exit\n"
         "  --select NAME        select the object called NAME on startup\n"
         "  --record FILE        play the scripted feature tour and record it with ffmpeg\n"
-        "  --demo NAME          script to record: tour (default) or solar, which builds the planets");
+        "  --demo NAME          script to record: tour (default) or solar, which builds the planets\n"
+        "  --textures DIR       folder the Texture list reads images from");
 }
 
 }  // namespace
@@ -98,6 +108,8 @@ int main(int argc, char** argv) {
             options.recordFile = argv[++i];
         } else if (arg == "--demo" && hasValue) {
             options.recordScript = argv[++i];
+        } else if (arg == "--textures" && hasValue) {
+            options.textureDirectory = argv[++i];
         } else if (arg == "--select" && hasValue) {
             options.selectName = argv[++i];
         } else if (!arg.starts_with("--") && !options.sceneFile) {
@@ -107,6 +119,10 @@ int main(int argc, char** argv) {
             printUsage();
             return 2;
         }
+    }
+
+    if (options.textureDirectory.empty()) {
+        options.textureDirectory = defaultTextureDirectory(argv[0]);
     }
 
     try {

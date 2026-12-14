@@ -18,6 +18,7 @@ Scene sampleScene() {
 
     Entity sphere("Sphere", SphereShape{0.7f, 20, 10});
     sphere.visible = false;
+    sphere.texture = "maps/2k earth \"day\".jpg";
     scene.add(sphere);
 
     scene.add(Entity("Cylinder", CylinderShape{0.5f, 2.0f, 24}));

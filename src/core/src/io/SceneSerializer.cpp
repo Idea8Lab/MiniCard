@@ -216,6 +216,9 @@ void writeScene(std::ostream& out, const Scene& scene) {
     for (const Entity& e : scene.entities()) {
         out << "\nentity " << std::quoted(e.name) << '\n';
         out << "  color " << e.color << '\n';
+        if (!e.texture.empty()) {
+            out << "  texture " << std::quoted(e.texture) << '\n';
+        }
         out << "  visible " << (e.visible ? 1 : 0) << '\n';
         out << "  position " << e.transform.position << '\n';
         out << "  rotation " << e.transform.rotationDegrees << '\n';
@@ -277,6 +280,11 @@ Scene readScene(std::istream& in) {
 
         if (keyword == "color") {
             current->color = reader.readVec3("color");
+        } else if (keyword == "texture") {
+            if (!(stream >> std::quoted(current->texture))) {
+                throw ParseError(lineNumber, "expected a quoted texture path");
+            }
+            reader.expectEnd();
         } else if (keyword == "visible") {
             current->visible = reader.read<int>("visibility flag") != 0;
         } else if (keyword == "position") {

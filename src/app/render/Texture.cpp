@@ -1,4 +1,4 @@
-#include "Texture.hpp"
+#include "render/Texture.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -8,7 +8,7 @@
 #define STBI_ONLY_PNG
 #include <stb_image.h>
 
-namespace minicad::solar {
+namespace minicad {
 
 namespace {
 
@@ -123,4 +123,4 @@ void Texture::bind(int unit) const {
     gl::BindTexture(gl::kTexture2D, id_);
 }
 
-}  // namespace minicad::solar
+}  // namespace minicad

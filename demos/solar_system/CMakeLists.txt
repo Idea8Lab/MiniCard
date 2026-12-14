@@ -55,9 +55,7 @@ endif()
 add_executable(minicad_solar
   main.cpp
   SolarApp.cpp
-  SolarRenderer.cpp
-  Texture.cpp)
+  SolarRenderer.cpp)
 
-target_include_directories(minicad_solar SYSTEM PRIVATE ${stb_SOURCE_DIR})
 target_compile_definitions(minicad_solar PRIVATE MINICAD_SOLAR_TEXTURE_DIR="${MINICAD_SOLAR_TEXTURE_DIR}")
 target_link_libraries(minicad_solar PRIVATE minicad_solar_sim minicad_app_common minicad_options)

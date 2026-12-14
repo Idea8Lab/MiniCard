@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace minicad {
 
@@ -15,9 +16,11 @@ uniform mat4 uViewProj;
 uniform mat4 uNormalMatrix;
 out vec3 vNormal;
 out vec3 vWorld;
+out vec3 vLocal;
 void main() {
     vec4 world = uModel * vec4(aPosition, 1.0);
     vWorld = world.xyz;
+    vLocal = aPosition;
     vNormal = mat3(uNormalMatrix) * aNormal;
     gl_Position = uViewProj * world;
 }
@@ -26,10 +29,31 @@ void main() {
 constexpr const char* kLitFragmentShader = R"(#version 330 core
 in vec3 vNormal;
 in vec3 vWorld;
+in vec3 vLocal;
 uniform vec4 uColor;
 uniform vec3 uEye;
 uniform float uUnlit;
+uniform float uTextured;
+uniform sampler2D uTexture;
 out vec4 fragColor;
+vec3 surfaceColor() {
+    if (uTextured < 0.5) {
+        return uColor.rgb;
+    }
+    vec3 d = normalize(vLocal);
+    float u = atan(d.y, d.x) / 6.2831853 + 0.5;
+    vec2 uv = vec2(u, 0.5 + asin(clamp(d.z, -1.0, 1.0)) / 3.1415927);
+    vec2 seamless = vec2(fract(u + 0.5), uv.y);
+    vec2 gx = dFdx(uv);
+    vec2 gy = dFdy(uv);
+    vec2 sx = dFdx(seamless);
+    vec2 sy = dFdy(seamless);
+    if (abs(sx.x) + abs(sy.x) < abs(gx.x) + abs(gy.x)) {
+        gx = sx;
+        gy = sy;
+    }
+    return pow(textureGrad(uTexture, uv, gx, gy).rgb, vec3(1.0 / 2.2));
+}
 void main() {
     if (uUnlit > 0.5) {
         fragColor = uColor;
@@ -46,7 +70,7 @@ void main() {
     float sky = 0.5 + 0.5 * n.z;
     vec3 h = normalize(keyDir + v);
     float spec = pow(max(dot(n, h), 0.0), 48.0) * 0.22;
-    vec3 lit = uColor.rgb * (0.16 + 0.22 * sky + 0.42 * key + 0.28 * head) + vec3(spec);
+    vec3 lit = surfaceColor() * (0.16 + 0.22 * sky + 0.42 * key + 0.28 * head) + vec3(spec);
     fragColor = vec4(lit, uColor.a);
 }
 )";
@@ -89,8 +113,12 @@ Mat4 normalMatrixOf(const Mat4& model) { return model.inverse().value_or(Mat4{})
 
 }  // namespace
 
-void Renderer::init() {
+void Renderer::init(std::filesystem::path textureDirectory) {
+    textureDirectory_ = std::move(textureDirectory);
     litShader_ = ShaderProgram(kLitVertexShader, kLitFragmentShader);
+    litShader_.use();
+    litShader_.set("uTexture", 0);
+    blankTexture_ = Texture::solid({255, 255, 255, 255}, TextureKind::Color);
     lineShader_ = ShaderProgram(kLineVertexShader, kLineFragmentShader);
     previewMesh_ = std::make_unique<GpuMesh>();
     gridBuffer_ = std::make_unique<LineBuffer>();
@@ -116,6 +144,16 @@ void Renderer::syncMeshes(const Scene& scene) {
         cached.used = true;
     }
     std::erase_if(meshes_, [](const auto& entry) { return !entry.second.used; });
+}
+
+const Texture* Renderer::textureFor(const std::string& path) {
+    auto it = textures_.find(path);
+    if (it == textures_.end()) {
+        const std::filesystem::path file(path);
+        const std::filesystem::path resolved = file.is_absolute() ? file : textureDirectory_ / file;
+        it = textures_.emplace(path, Texture::load(resolved, TextureKind::Color, true)).first;
+    }
+    return it->second.loadedFromFile() ? &it->second : nullptr;
 }
 
 void Renderer::buildGrid(const OrbitCamera& camera, const WorkPlane& workPlane) {
@@ -199,12 +237,16 @@ void Renderer::drawSolids(const Scene& scene, const Selection& selection, const 
             continue;
         }
 
+        const Texture* texture = entity.texture.empty() ? nullptr : textureFor(entity.texture);
+        (texture != nullptr ? *texture : blankTexture_).bind(0);
         litShader_.set("uUnlit", 0.0f);
+        litShader_.set("uTextured", texture != nullptr ? 1.0f : 0.0f);
         litShader_.set("uColor", Vec4{entity.color, 1.0f});
         gl::Enable(gl::kPolygonOffsetFill);
         gl::PolygonOffset(1.0f, 1.0f);
         it->second.mesh.draw();
         gl::Disable(gl::kPolygonOffsetFill);
+        litShader_.set("uTextured", 0.0f);
 
         if (selected) {
             litShader_.set("uUnlit", 1.0f);
@@ -283,6 +325,8 @@ void Renderer::render(const Scene& scene, const Selection& selection, const Over
     litShader_.use();
     litShader_.set("uViewProj", viewProjection);
     litShader_.set("uEye", camera.eye());
+    litShader_.set("uTextured", 0.0f);
+    blankTexture_.bind(0);
     drawSolids(scene, selection, settings);
 
     buildPolylines(scene, selection);

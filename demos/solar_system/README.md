@@ -18,12 +18,12 @@ cmake --build build --parallel
 ```
 
 ```
-minicad_solar --tour                    # textures applied one by one, then a guided tour
-minicad_solar --record tour.mp4         # record that tour with ffmpeg (about 90 s)
+minicad_solar --tour                    # planets move from a row onto their orbits, then a guided tour
+minicad_solar --record tour.mp4         # record that tour with ffmpeg (about 75 s)
 minicad_solar --focus Saturn --date 2030-01-01 --speed 0.1
 ```
 
-`record-demo.sh [build-dir] [out.mp4]` records the full video, which runs about 107 s. It opens on the finished solar system, which is also the cover image. MiniCad's Sphere tool then places the nine bodies (`minicad --record cad.mp4 --demo solar`), and `minicad_solar` applies the textures and plays the tour.
+`record-demo.sh [build-dir] [out.mp4]` records the full video, which runs about 147 s. It opens on the finished solar system, which is also the cover image. Then MiniCad (`minicad --record cad.mp4 --demo solar`) places the nine bodies with the Sphere tool, picks each one's texture from the Texture list, and drags the giant planets out along X to their square-root-scaled distances. `minicad_solar` takes over with the spheres still in that row: each planet travels along its orbit to where it is today, then the starfield, Earth's night lights and clouds, and Saturn's rings are added before the tour.
 
 Controls: drag to orbit, scroll to zoom, `0`–`8` or click a label to focus. `Space` pauses, `,` and `.` change the speed, `R` reverses time, `T` starts the tour and `H` hides the panel.
 

@@ -60,7 +60,7 @@ std::vector<Vec3> Entity::worldPolylinePoints() const {
 
 bool Entity::sameState(const Entity& other) const {
     return id == other.id && name == other.name && transform == other.transform && color == other.color &&
-           visible == other.visible && shape_ == other.shape_;
+           texture == other.texture && visible == other.visible && shape_ == other.shape_;
 }
 
 }  // namespace minicad

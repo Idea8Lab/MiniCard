@@ -42,6 +42,7 @@ struct TourShot {
     int revealSlot = -1;
     float transitionSeconds = kTourTransitionSeconds;
     float sunPhaseDegrees = -1.0f;
+    bool swing = false;
 };
 
 class SolarApp {
@@ -65,6 +66,7 @@ private:
     void advanceTour(float dt);
     void handleInput();
     void updateStates();
+    void applyRowLayout();
     void updateCamera(float dt);
     void focusOn(int body, std::optional<float> distance, float seconds);
     float defaultDistance(int body) const;
@@ -110,6 +112,9 @@ private:
     std::string caption_;
 
     RevealArray reveal_ = RenderOptions::filledReveal(1.0f);
+    float rowAngle_ = 0.0f;
+    float swing_ = 1.0f;
+    float orbitClose_ = 1.0f;
 
     std::unique_ptr<FrameRecorder> recorder_;
     std::optional<std::filesystem::path> screenshotFile_;

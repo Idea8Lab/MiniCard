@@ -9,7 +9,7 @@ trap 'rm -rf "$work"' EXIT
 "$build_dir/src/app/minicad" --record "$work/cad.mp4" --demo solar
 "$build_dir/demos/solar_system/minicad_solar" --record "$work/solar.mp4"
 
-poster_at=37
+poster_at=21
 ffmpeg -loglevel error -y -ss "$poster_at" -i "$work/solar.mp4" -frames:v 1 "$work/poster.png"
 ffmpeg -loglevel error -y -ss "$poster_at" -t 2 -i "$work/solar.mp4" -c:v libx264 -crf 14 -pix_fmt yuv420p "$work/intro.mp4"
 

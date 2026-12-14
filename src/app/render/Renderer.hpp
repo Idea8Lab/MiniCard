@@ -1,7 +1,9 @@
 #pragma once
 
 #include <cstdint>
+#include <filesystem>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -12,6 +14,7 @@
 #include "minicad/view/OrbitCamera.hpp"
 #include "render/GpuBuffers.hpp"
 #include "render/Shader.hpp"
+#include "render/Texture.hpp"
 
 namespace minicad {
 
@@ -40,7 +43,7 @@ struct RenderTarget {
 
 class Renderer {
 public:
-    void init();
+    void init(std::filesystem::path textureDirectory);
 
     void render(const Scene& scene, const Selection& selection, const Overlay& overlay, const OrbitCamera& camera,
                 const WorkPlane& workPlane, const RenderSettings& settings, const RenderTarget& target);
@@ -53,6 +56,7 @@ private:
     };
 
     void syncMeshes(const Scene& scene);
+    const Texture* textureFor(const std::string& path);
     void drawSolids(const Scene& scene, const Selection& selection, const RenderSettings& settings);
     void drawPreview(const Overlay& overlay);
     void buildGrid(const OrbitCamera& camera, const WorkPlane& workPlane);
@@ -63,6 +67,9 @@ private:
     ShaderProgram litShader_;
     ShaderProgram lineShader_;
     std::unordered_map<EntityId, CachedMesh> meshes_;
+    std::filesystem::path textureDirectory_;
+    std::unordered_map<std::string, Texture> textures_;
+    Texture blankTexture_;
 
     std::unique_ptr<GpuMesh> previewMesh_;
     std::uint64_t previewRevision_ = 0;

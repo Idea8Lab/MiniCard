@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <cstdio>
 #include <filesystem>
 #include <memory>
@@ -373,6 +374,9 @@ void Application::drawEntityProperties(Entity& entity) {
     ImGui::InputText("Name", &entity.name);
     ImGui::Checkbox("Visible", &entity.visible);
     ImGui::ColorEdit3("Color", &entity.color.x);
+    if (isSolid(entity.shape())) {
+        drawTextureCombo(entity);
+    }
 
     ImGui::SeparatorText("Transform");
     ImGui::DragFloat3("Position", &entity.transform.position.x, 0.02f, 0.0f, 0.0f, "%.3f");
@@ -388,6 +392,48 @@ void Application::drawEntityProperties(Entity& entity) {
 
     ImGui::SeparatorText("Measurements");
     drawMeshStats(entity);
+}
+
+void Application::refreshTextureFiles() {
+    textureFiles_.clear();
+    std::error_code error;
+    for (const auto& item : std::filesystem::directory_iterator(textureDirectory_, error)) {
+        std::string extension = item.path().extension().string();
+        std::transform(extension.begin(), extension.end(), extension.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        if (item.is_regular_file(error) && (extension == ".jpg" || extension == ".jpeg" || extension == ".png")) {
+            textureFiles_.push_back(item.path().filename().string());
+        }
+    }
+    std::sort(textureFiles_.begin(), textureFiles_.end());
+}
+
+void Application::drawTextureCombo(Entity& entity) {
+    const ImVec2 corner = ImGui::GetCursorScreenPos();
+    textureComboCenter_ = {corner.x + ImGui::CalcItemWidth() * 0.5f, corner.y + ImGui::GetFrameHeight() * 0.5f};
+    const char* preview = entity.texture.empty() ? "None" : entity.texture.c_str();
+    if (!ImGui::BeginCombo("Texture", preview, ImGuiComboFlags_HeightLarge)) {
+        textureItemCenters_.clear();
+        return;
+    }
+    if (ImGui::IsWindowAppearing()) {
+        refreshTextureFiles();
+    }
+    if (ImGui::Selectable("None", entity.texture.empty())) {
+        entity.texture.clear();
+    }
+    for (const std::string& file : textureFiles_) {
+        if (ImGui::Selectable(file.c_str(), entity.texture == file)) {
+            entity.texture = file;
+        }
+        const ImVec2 min = ImGui::GetItemRectMin();
+        const ImVec2 max = ImGui::GetItemRectMax();
+        textureItemCenters_[file] = {min.x + 60.0f * uiScale_, (min.y + max.y) * 0.5f};
+    }
+    if (textureFiles_.empty()) {
+        ImGui::TextDisabled("No images in %s", textureDirectory_.string().c_str());
+    }
+    ImGui::EndCombo();
 }
 
 void Application::drawShapeProperties(Entity& entity) {

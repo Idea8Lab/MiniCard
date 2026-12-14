@@ -117,7 +117,8 @@ int Application::run(const LaunchOptions& options) {
 
     try {
         renderer_ = std::make_unique<Renderer>();
-        renderer_->init();
+        renderer_->init(options.textureDirectory);
+        textureDirectory_ = options.textureDirectory;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "minicad: renderer initialisation failed: %s\n", error.what());
         return 1;
@@ -841,16 +842,25 @@ void Application::startRecording(const std::filesystem::path& path, const std::s
         direction[axis] = 1.0f;
         return origin + direction * length;
     };
+    host.selectionCenter = [this] { return scene_.bounds(selection_.ids()).center(); };
+    host.cameraPose = [this] {
+        return CameraPose{camera_.target, camera_.distance, toDegrees(camera_.yaw), toDegrees(camera_.pitch)};
+    };
+    host.textureCombo = [this] { return textureComboCenter_; };
+    host.textureItem = [this](const std::string& file) {
+        const auto it = textureItemCenters_.find(file);
+        return it == textureItemCenters_.end() ? textureComboCenter_ : it->second;
+    };
     host.resetScene = [this] {
         newScene();
         camera_.target = {0.5f, 0.25f, 0.75f};
         camera_.distance = 17.0f;
     };
-    host.setCamera = [this](Vec3 target, float distance, float yawDegrees, float pitchDegrees) {
-        camera_.target = target;
-        camera_.distance = distance;
-        camera_.yaw = toRadians(yawDegrees);
-        camera_.pitch = toRadians(pitchDegrees);
+    host.setCamera = [this](const CameraPose& pose) {
+        camera_.target = pose.target;
+        camera_.distance = pose.distance;
+        camera_.yaw = toRadians(pose.yawDegrees);
+        camera_.pitch = toRadians(pose.pitchDegrees);
     };
     host.styleSelection = [this](const std::string& name, Vec3 color) {
         for (const EntityId id : selection_.ids()) {

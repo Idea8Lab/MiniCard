@@ -5,7 +5,7 @@
 
 #include "gl/Gl.hpp"
 
-namespace minicad::solar {
+namespace minicad {
 
 enum class TextureKind { Color, ColorAlpha, Mask };
 
@@ -32,4 +32,4 @@ private:
     bool fromFile_ = false;
 };
 
-}  // namespace minicad::solar
+}  // namespace minicad

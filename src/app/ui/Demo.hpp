@@ -15,13 +15,24 @@
 
 namespace minicad {
 
+struct CameraPose {
+    Vec3 target;
+    float distance = 1.0f;
+    float yawDegrees = 0.0f;
+    float pitchDegrees = 0.0f;
+};
+
 struct DemoHost {
     std::function<Vec2(Vec3)> worldToWindow;
     std::function<Vec2(ToolKind)> toolButton;
     std::function<Vec2()> viewportCenter;
     std::function<Vec3(int axis)> gizmoHandle;
+    std::function<Vec3()> selectionCenter;
     std::function<void()> resetScene;
-    std::function<void(Vec3 target, float distance, float yawDegrees, float pitchDegrees)> setCamera;
+    std::function<CameraPose()> cameraPose;
+    std::function<void(const CameraPose&)> setCamera;
+    std::function<Vec2()> textureCombo;
+    std::function<Vec2(const std::string& file)> textureItem;
     std::function<void(const std::string& name, Vec3 color)> styleSelection;
 };
 
@@ -52,6 +63,8 @@ public:
     DemoScript& scroll(float amount, int frames);
     DemoScript& key(ImGuiKeyChord chord);
     DemoScript& run(std::function<void(const DemoHost&)> action);
+    DemoScript& animate(int frames, std::function<void(const DemoHost&, float)> update);
+    DemoScript& cameraTo(std::function<CameraPose(const DemoHost&)> goal, int frames);
 
     bool advance();
     const DemoInput& input() const { return input_; }
