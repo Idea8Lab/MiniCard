@@ -14,12 +14,12 @@ jobs:
         include:
           - os: ubuntu-24.04
             werror: OFF
-          - os: macos-14
+          - os: macos-latest
             werror: ON
           - os: windows-2022
             werror: OFF
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -38,7 +38,7 @@ jobs:
     name: ASan + UBSan (core and tests)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y ninja-build
