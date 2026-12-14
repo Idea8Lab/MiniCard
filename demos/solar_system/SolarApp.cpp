@@ -29,7 +29,7 @@ constexpr float kFontSize = 15.0f;
 constexpr int kOrbitSamples = 360;
 constexpr int kScreenshotFrame = 10;
 constexpr int kRecordWidth = 1280;
-constexpr int kRecordHeight = 720;
+constexpr int kRecordHeight = 800;
 constexpr int kRecordFps = 30;
 constexpr float kCloudDriftRadiansPerDay = 0.35f;
 constexpr float kWipeSeconds = 1.1f;
@@ -98,7 +98,7 @@ TourShot wipeShot(int focus, int slot, const char* caption, float distance = 0.0
 std::vector<TourShot> makeTour() {
     return {
         {Sun, kOverviewDistance, 32.0f, 3.0f, 3.2f, 0.25,
-         "No textures yet: flat-shaded spheres", -1, 0.0f},
+         "minicad_solar puts each sphere on its real orbit, still untextured", -1, 0.0f},
         {Sun, kOverviewDistance, 32.0f, 3.0f, kWipeSeconds + kHoldSeconds, 0.25, "Starfield: 2k_stars_milky_way.jpg",
          kStarsSlot, 0.0f},
         wipeShot(Sun, Sun, "Sun: 2k_sun.jpg", 19.0f),

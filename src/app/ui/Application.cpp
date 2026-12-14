@@ -139,7 +139,7 @@ int Application::run(const LaunchOptions& options) {
     screenshotFile_ = options.screenshotFile;
     if (recording) {
         try {
-            startRecording(*options.recordFile);
+            startRecording(*options.recordFile, options.recordScript);
         } catch (const std::exception& error) {
             std::fprintf(stderr, "minicad: %s\n", error.what());
             return 1;
@@ -824,7 +824,7 @@ void Application::showError(std::string message) {
     openErrorPopup_ = true;
 }
 
-void Application::startRecording(const std::filesystem::path& path) {
+void Application::startRecording(const std::filesystem::path& path, const std::string& script) {
     DemoHost host;
     host.worldToWindow = [this](Vec3 world) {
         const Vec2 local = camera_.project(world, viewport_.size()).value_or(Vec2{viewport_.width, viewport_.height} * 0.5f);
@@ -846,8 +846,28 @@ void Application::startRecording(const std::filesystem::path& path) {
         camera_.target = {0.5f, 0.25f, 0.75f};
         camera_.distance = 17.0f;
     };
+    host.setCamera = [this](Vec3 target, float distance, float yawDegrees, float pitchDegrees) {
+        camera_.target = target;
+        camera_.distance = distance;
+        camera_.yaw = toRadians(yawDegrees);
+        camera_.pitch = toRadians(pitchDegrees);
+    };
+    host.styleSelection = [this](const std::string& name, Vec3 color) {
+        for (const EntityId id : selection_.ids()) {
+            if (Entity* entity = scene_.find(id)) {
+                entity->name = name;
+                entity->color = color;
+            }
+        }
+    };
 
-    demo_ = DemoScript::makeTour(std::move(host));
+    if (script == "solar") {
+        demo_ = DemoScript::makeSolarBuild(std::move(host));
+    } else if (script == "tour") {
+        demo_ = DemoScript::makeTour(std::move(host));
+    } else {
+        throw std::runtime_error("unknown demo '" + script + "': use tour or solar");
+    }
     int width = 0;
     int height = 0;
     glfwGetWindowSize(window_, &width, &height);

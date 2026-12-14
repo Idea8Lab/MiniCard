@@ -28,6 +28,7 @@ struct LaunchOptions {
     std::optional<std::filesystem::path> screenshotFile;
     std::optional<std::string> selectName;
     std::optional<std::filesystem::path> recordFile;
+    std::string recordScript = "tour";
 };
 
 class Application {
@@ -56,7 +57,7 @@ private:
 
     bool initWindow(bool recording);
     void initImGui(bool installCallbacks);
-    void startRecording(const std::filesystem::path& path);
+    void startRecording(const std::filesystem::path& path, const std::string& script);
     void injectDemoInput();
     void drawDemoOverlay();
     void shutdown();

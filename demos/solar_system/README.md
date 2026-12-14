@@ -23,6 +23,8 @@ minicad_solar --record tour.mp4         # record that tour with ffmpeg (about 90
 minicad_solar --focus Saturn --date 2030-01-01 --speed 0.1
 ```
 
+`record-demo.sh [build-dir] [out.mp4]` records the full video, which runs about 107 s. It opens on the finished solar system, which is also the cover image. MiniCad's Sphere tool then places the nine bodies (`minicad --record cad.mp4 --demo solar`), and `minicad_solar` applies the textures and plays the tour.
+
 Controls: drag to orbit, scroll to zoom, `0`–`8` or click a label to focus. `Space` pauses, `,` and `.` change the speed, `R` reverses time, `T` starts the tour and `H` hides the panel.
 
 Pass `-DMINICAD_BUILD_SOLAR_DEMO=OFF` to skip the demo, or `-DMINICAD_SOLAR_DOWNLOAD_TEXTURES=OFF` to skip the download. Without the textures, each body is drawn in a flat colour.

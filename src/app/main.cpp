@@ -55,6 +55,7 @@ int convert(const std::filesystem::path& input, const std::filesystem::path& out
 void printUsage() {
     std::puts(
         "usage: minicad [scene.minicad | drawing.dxf] [--screenshot out.bmp] [--select NAME] [--record demo.mp4]\n"
+        "               [--demo tour|solar]\n"
         "       minicad --convert INPUT OUTPUT\n"
         "\n"
         "  scene.minicad        open a saved scene (the sample scene loads otherwise)\n"
@@ -63,7 +64,8 @@ void printUsage() {
         "                       OUT is .minicad, .dxf, .obj or .stl\n"
         "  --screenshot FILE    render a few frames, save the window as a BMP and exit\n"
         "  --select NAME        select the object called NAME on startup\n"
-        "  --record FILE        play the scripted feature tour and record it with ffmpeg");
+        "  --record FILE        play the scripted feature tour and record it with ffmpeg\n"
+        "  --demo NAME          script to record: tour (default) or solar, which builds the planets");
 }
 
 }  // namespace
@@ -94,6 +96,8 @@ int main(int argc, char** argv) {
             options.screenshotFile = argv[++i];
         } else if (arg == "--record" && hasValue) {
             options.recordFile = argv[++i];
+        } else if (arg == "--demo" && hasValue) {
+            options.recordScript = argv[++i];
         } else if (arg == "--select" && hasValue) {
             options.selectName = argv[++i];
         } else if (!arg.starts_with("--") && !options.sceneFile) {

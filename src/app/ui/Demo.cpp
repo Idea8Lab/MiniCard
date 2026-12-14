@@ -1,6 +1,7 @@
 #include "ui/Demo.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <stdexcept>
 
@@ -209,6 +210,61 @@ std::unique_ptr<DemoScript> DemoScript::makeTour(DemoHost host) {
         .wait(45);
 
     s.caption("Save as .minicad; open and export AutoCAD DXF, OBJ or STL").wait(80);
+    return demo;
+}
+
+std::unique_ptr<DemoScript> DemoScript::makeSolarBuild(DemoHost host) {
+    struct Body {
+        const char* name;
+        float x;
+        float radius;
+        Vec3 color;
+    };
+    constexpr std::array<Body, 9> kBodies{{
+        {"Sun", -9.5f, 2.5f, {1.00f, 0.62f, 0.18f}},
+        {"Mercury", -5.5f, 0.5f, {0.55f, 0.53f, 0.50f}},
+        {"Venus", -4.0f, 0.5f, {0.88f, 0.76f, 0.52f}},
+        {"Earth", -2.5f, 0.5f, {0.24f, 0.45f, 0.80f}},
+        {"Mars", -1.0f, 0.5f, {0.80f, 0.38f, 0.20f}},
+        {"Jupiter", 1.5f, 1.5f, {0.80f, 0.66f, 0.52f}},
+        {"Saturn", 5.0f, 1.5f, {0.85f, 0.76f, 0.52f}},
+        {"Uranus", 8.0f, 1.0f, {0.62f, 0.86f, 0.90f}},
+        {"Neptune", 10.5f, 1.0f, {0.28f, 0.44f, 0.88f}},
+    }};
+
+    auto demo = std::make_unique<DemoScript>(std::move(host));
+    auto& s = *demo;
+    const auto center = [](const DemoHost& h) { return h.viewportCenter(); };
+
+    s.run([](const DemoHost& h) {
+         h.resetScene();
+         h.setCamera({-0.25f, 0.0f, 1.0f}, 31.0f, -82.0f, 20.0f);
+     })
+        .moveTo(center, 1)
+        .caption("Building a solar system in MiniCad: start with nine spheres")
+        .wait(50)
+        .moveToTool(ToolKind::Sphere, 30)
+        .click();
+
+    for (const Body& body : kBodies) {
+        const Vec3 middle{body.x, 0.0f, 0.0f};
+        s.caption(std::string("Sphere tool: ") + body.name)
+            .moveToWorld(middle, 16)
+            .click()
+            .moveToWorld(middle + Vec3{body.radius, 0.0f, 0.0f}, 14)
+            .click()
+            .run([name = std::string(body.name), color = body.color](const DemoHost& h) {
+                h.styleSelection(name, color);
+            })
+            .wait(6);
+    }
+
+    s.caption("Nine parametric spheres. Next: real textures and real orbits")
+        .moveToTool(ToolKind::Select, 30)
+        .click()
+        .moveTo(center, 20)
+        .drag([](const DemoHost& h) { return h.viewportCenter() + Vec2{150.0f, -40.0f}; }, 70, 1)
+        .wait(50);
     return demo;
 }
 

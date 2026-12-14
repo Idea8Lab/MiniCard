@@ -21,6 +21,8 @@ struct DemoHost {
     std::function<Vec2()> viewportCenter;
     std::function<Vec3(int axis)> gizmoHandle;
     std::function<void()> resetScene;
+    std::function<void(Vec3 target, float distance, float yawDegrees, float pitchDegrees)> setCamera;
+    std::function<void(const std::string& name, Vec3 color)> styleSelection;
 };
 
 struct DemoInput {
@@ -38,6 +40,7 @@ public:
     explicit DemoScript(DemoHost host);
 
     static std::unique_ptr<DemoScript> makeTour(DemoHost host);
+    static std::unique_ptr<DemoScript> makeSolarBuild(DemoHost host);
 
     DemoScript& caption(std::string text);
     DemoScript& wait(int frames);
