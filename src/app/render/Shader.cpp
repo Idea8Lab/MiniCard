@@ -90,4 +90,6 @@ void ShaderProgram::set(const char* name, Vec4 value) const {
 
 void ShaderProgram::set(const char* name, float value) const { gl::Uniform1f(location(name), value); }
 
+void ShaderProgram::set(const char* name, int value) const { gl::Uniform1i(location(name), value); }
+
 }  // namespace minicad

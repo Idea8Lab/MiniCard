@@ -4,6 +4,8 @@ project(MiniCad VERSION 0.1.0 DESCRIPTION "A parametric 3D drawing application" 
 
 option(MINICAD_BUILD_APP "Build the desktop application" ON)
 option(MINICAD_BUILD_TESTS "Build the unit tests" ON)
+option(MINICAD_BUILD_SOLAR_DEMO "Build the solar system demo (needs MINICAD_BUILD_APP)" ON)
+option(MINICAD_SOLAR_DOWNLOAD_TEXTURES "Download the planet textures for the solar system demo at configure time" ON)
 option(MINICAD_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 option(MINICAD_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
@@ -24,6 +26,8 @@ add_subdirectory(src/core)
 if(MINICAD_BUILD_APP)
   add_subdirectory(src/app)
 endif()
+
+add_subdirectory(demos/solar_system)
 
 if(MINICAD_BUILD_TESTS)
   enable_testing()

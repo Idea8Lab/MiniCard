@@ -23,6 +23,7 @@ public:
     void set(const char* name, Vec3 value) const;
     void set(const char* name, Vec4 value) const;
     void set(const char* name, float value) const;
+    void set(const char* name, int value) const;
 
 private:
     gl::GLint location(const char* name) const;

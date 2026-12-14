@@ -29,6 +29,7 @@ inline constexpr GLbitfield kDepthBufferBit = 0x0100;
 
 inline constexpr GLenum kPoints = 0x0000;
 inline constexpr GLenum kLines = 0x0001;
+inline constexpr GLenum kLineStrip = 0x0003;
 inline constexpr GLenum kTriangles = 0x0004;
 
 inline constexpr GLenum kDepthTest = 0x0B71;
@@ -40,16 +41,38 @@ inline constexpr GLenum kPolygonOffsetLine = 0x2A02;
 
 inline constexpr GLenum kLess = 0x0201;
 inline constexpr GLenum kLequal = 0x0203;
+inline constexpr GLenum kOne = 0x0001;
 inline constexpr GLenum kSrcAlpha = 0x0302;
 inline constexpr GLenum kOneMinusSrcAlpha = 0x0303;
 
+inline constexpr GLenum kFront = 0x0404;
+inline constexpr GLenum kBack = 0x0405;
 inline constexpr GLenum kFrontAndBack = 0x0408;
 inline constexpr GLenum kLine = 0x1B01;
 inline constexpr GLenum kFill = 0x1B02;
 
 inline constexpr GLenum kRgb = 0x1907;
+inline constexpr GLenum kRgba = 0x1908;
+inline constexpr GLenum kRed = 0x1903;
+inline constexpr GLenum kR8 = 0x8229;
+inline constexpr GLenum kSrgb8 = 0x8C41;
+inline constexpr GLenum kSrgb8Alpha8 = 0x8C43;
 inline constexpr GLenum kUnsignedByte = 0x1401;
 inline constexpr GLenum kPackAlignment = 0x0D05;
+inline constexpr GLenum kUnpackAlignment = 0x0CF5;
+
+inline constexpr GLenum kTexture2D = 0x0DE1;
+inline constexpr GLenum kTexture0 = 0x84C0;
+inline constexpr GLenum kTextureMagFilter = 0x2800;
+inline constexpr GLenum kTextureMinFilter = 0x2801;
+inline constexpr GLenum kTextureWrapS = 0x2802;
+inline constexpr GLenum kTextureWrapT = 0x2803;
+inline constexpr GLenum kTextureMaxAnisotropy = 0x84FE;
+inline constexpr GLenum kMaxTextureMaxAnisotropy = 0x84FF;
+inline constexpr GLenum kLinear = 0x2601;
+inline constexpr GLenum kLinearMipmapLinear = 0x2703;
+inline constexpr GLenum kRepeat = 0x2901;
+inline constexpr GLenum kClampToEdge = 0x812F;
 inline constexpr GLenum kFloat = 0x1406;
 inline constexpr GLenum kUnsignedInt = 0x1405;
 
@@ -91,6 +114,7 @@ inline constexpr GLenum kInfoLogLength = 0x8B84;
     X(void, UseProgram, GLuint)                                                             \
     X(GLint, GetUniformLocation, GLuint, const GLchar*)                                     \
     X(void, Uniform1f, GLint, GLfloat)                                                      \
+    X(void, Uniform1i, GLint, GLint)                                                        \
     X(void, Uniform3f, GLint, GLfloat, GLfloat, GLfloat)                                    \
     X(void, Uniform4f, GLint, GLfloat, GLfloat, GLfloat, GLfloat)                           \
     X(void, UniformMatrix4fv, GLint, GLsizei, GLboolean, const GLfloat*)                    \
@@ -106,7 +130,17 @@ inline constexpr GLenum kInfoLogLength = 0x8B84;
     X(void, DrawArrays, GLenum, GLint, GLsizei)                                             \
     X(void, DrawElements, GLenum, GLsizei, GLenum, const void*)                             \
     X(void, PixelStorei, GLenum, GLint)                                                     \
-    X(void, ReadPixels, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void*)
+    X(void, ReadPixels, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void*)              \
+    X(void, CullFace, GLenum)                                                               \
+    X(void, GetFloatv, GLenum, GLfloat*)                                                    \
+    X(void, GenTextures, GLsizei, GLuint*)                                                  \
+    X(void, DeleteTextures, GLsizei, const GLuint*)                                         \
+    X(void, BindTexture, GLenum, GLuint)                                                    \
+    X(void, ActiveTexture, GLenum)                                                          \
+    X(void, TexImage2D, GLenum, GLint, GLint, GLsizei, GLsizei, GLint, GLenum, GLenum, const void*) \
+    X(void, TexParameteri, GLenum, GLenum, GLint)                                           \
+    X(void, TexParameterf, GLenum, GLenum, GLfloat)                                         \
+    X(void, GenerateMipmap, GLenum)
 
 #define MINICAD_GL_DECLARE(ret, name, ...)                    \
     using Pfn##name = ret(MINICAD_GLAPI*)(__VA_ARGS__);      \
