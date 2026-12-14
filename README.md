@@ -41,9 +41,23 @@ Import handles LINE, LWPOLYLINE, POLYLINE (2D, 3D, polyface, polygon mesh), 3DFA
 
 DWG isn't supported directly; convert it with the free [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter).
 
+## Solar system demo
+
+![Solar system demo](docs/images/solar-system.gif)
+
+`minicad_solar` builds with the app. It starts from nine spheres placed with MiniCad's Sphere tool, wraps them in real planet textures, and puts each one on the orbit it has today, computed from JPL orbital elements. Saturn's rings and Earth's night lights and clouds are rendered too.
+
+```bash
+./build/demos/solar_system/minicad_solar            # interactive
+./build/demos/solar_system/minicad_solar --tour     # guided tour
+```
+
+Details, controls and texture credits are in [demos/solar_system](demos/solar_system/README.md).
+
 ## Layout
 
 - `src/core`: geometry, scene, commands, tools and file I/O, no GPU code
 - `src/app`: GLFW + OpenGL 3.3 + ImGui front end
+- `demos/solar_system`: the solar system demo
 - `tests`: GoogleTest
 - `tools/dxf`: scripts that check DXF output against [ezdxf](https://github.com/mozman/ezdxf)
