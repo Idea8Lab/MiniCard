@@ -431,6 +431,11 @@ void Application::drawShapeProperties(Entity& entity) {
                 ImGui::EndChild();
                 return c;
             },
+            [](MeshShape& s) {
+                ImGui::Text("Imported mesh: %zu vertices, %zu triangles", s.positions.size(), s.indices.size() / 3);
+                ImGui::TextDisabled("Edit it with the transform above");
+                return false;
+            },
         },
         shape);
 

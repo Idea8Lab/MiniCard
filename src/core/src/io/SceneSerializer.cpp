@@ -7,6 +7,7 @@
 #include <locale>
 #include <optional>
 #include <sstream>
+#include <utility>
 
 namespace minicad {
 
@@ -15,6 +16,13 @@ namespace {
 constexpr int kMinSegments = 3;
 constexpr int kMaxSegments = 1024;
 constexpr std::size_t kMaxPolylinePoints = 1'000'000;
+constexpr std::size_t kMaxMeshVertices = 10'000'000;
+constexpr std::size_t kMaxMeshTriangles = 20'000'000;
+
+struct MeshCounts {
+    std::size_t vertices = 0;
+    std::size_t triangles = 0;
+};
 
 std::ostream& operator<<(std::ostream& out, Vec3 v) { return out << v.x << ' ' << v.y << ' ' << v.z; }
 
@@ -92,6 +100,15 @@ void writeShape(std::ostream& out, const Shape& shape) {
                        }
                        out << '\n';
                    },
+                   [&out](const MeshShape& s) {
+                       out << "  mesh " << s.positions.size() << ' ' << s.indices.size() / 3 << '\n';
+                       for (const Vec3& p : s.positions) {
+                           out << "  v " << p << '\n';
+                       }
+                       for (std::size_t i = 0; i + 2 < s.indices.size(); i += 3) {
+                           out << "  f " << s.indices[i] << ' ' << s.indices[i + 1] << ' ' << s.indices[i + 2] << '\n';
+                       }
+                   },
                },
                shape);
 }
@@ -151,6 +168,41 @@ bool isShapeKeyword(const std::string& keyword) {
            keyword == "torus" || keyword == "polyline";
 }
 
+MeshCounts readMeshCounts(LineReader& reader) {
+    MeshCounts counts;
+    counts.vertices = reader.read<std::size_t>("mesh vertex count");
+    counts.triangles = reader.read<std::size_t>("mesh triangle count");
+    if (counts.vertices < 3 || counts.vertices > kMaxMeshVertices || counts.triangles < 1 ||
+        counts.triangles > kMaxMeshTriangles) {
+        throw ParseError(reader.line(), "mesh needs at least 3 vertices and 1 triangle");
+    }
+    return counts;
+}
+
+void readMeshVertex(LineReader& reader, MeshShape& mesh, const MeshCounts& counts) {
+    if (mesh.positions.size() >= counts.vertices) {
+        throw ParseError(reader.line(), "more mesh vertices than declared");
+    }
+    const Vec3 p = reader.readVec3("mesh vertex");
+    if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) {
+        throw ParseError(reader.line(), "mesh vertex must be finite");
+    }
+    mesh.positions.push_back(p);
+}
+
+void readMeshFace(LineReader& reader, MeshShape& mesh, const MeshCounts& counts) {
+    if (mesh.indices.size() / 3 >= counts.triangles) {
+        throw ParseError(reader.line(), "more mesh triangles than declared");
+    }
+    for (int corner = 0; corner < 3; ++corner) {
+        const auto index = reader.read<std::size_t>("mesh face index");
+        if (index >= counts.vertices) {
+            throw ParseError(reader.line(), "mesh face index out of range");
+        }
+        mesh.indices.push_back(static_cast<std::uint32_t>(index));
+    }
+}
+
 }  // namespace
 
 ParseError::ParseError(int line, const std::string& message)
@@ -177,6 +229,7 @@ Scene readScene(std::istream& in) {
     Scene scene;
     std::optional<Entity> current;
     std::optional<Shape> currentShape;
+    std::optional<MeshCounts> meshCounts;
     bool sawHeader = false;
 
     std::string text;
@@ -214,6 +267,7 @@ Scene readScene(std::istream& in) {
             current.emplace();
             current->name = std::move(name);
             currentShape.reset();
+            meshCounts.reset();
             continue;
         }
 
@@ -236,14 +290,38 @@ Scene readScene(std::istream& in) {
                 throw ParseError(lineNumber, "entity has more than one shape");
             }
             currentShape = readShape(keyword, reader);
+        } else if (keyword == "mesh") {
+            if (currentShape) {
+                throw ParseError(lineNumber, "entity has more than one shape");
+            }
+            meshCounts = readMeshCounts(reader);
+            MeshShape mesh;
+            mesh.positions.reserve(meshCounts->vertices);
+            mesh.indices.reserve(meshCounts->triangles * 3);
+            currentShape = std::move(mesh);
+        } else if ((keyword == "v" || keyword == "f") && meshCounts) {
+            auto& mesh = std::get<MeshShape>(*currentShape);
+            if (keyword == "v") {
+                readMeshVertex(reader, mesh, *meshCounts);
+            } else {
+                readMeshFace(reader, mesh, *meshCounts);
+            }
         } else if (keyword == "end") {
             if (!currentShape) {
                 throw ParseError(lineNumber, "entity '" + current->name + "' has no shape");
+            }
+            if (meshCounts) {
+                const auto& mesh = std::get<MeshShape>(*currentShape);
+                if (mesh.positions.size() != meshCounts->vertices || mesh.indices.size() / 3 != meshCounts->triangles) {
+                    throw ParseError(lineNumber, "mesh of entity '" + current->name +
+                                                     "' has fewer vertices or triangles than declared");
+                }
             }
             current->setShape(std::move(*currentShape));
             scene.add(std::move(*current));
             current.reset();
             currentShape.reset();
+            meshCounts.reset();
         } else {
             throw ParseError(lineNumber, "unknown keyword '" + keyword + "'");
         }

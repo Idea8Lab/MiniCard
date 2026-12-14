@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string_view>
 #include <variant>
 #include <vector>
@@ -48,7 +49,13 @@ struct PolylineShape {
     friend bool operator==(const PolylineShape&, const PolylineShape&) = default;
 };
 
-using Shape = std::variant<BoxShape, SphereShape, CylinderShape, ConeShape, TorusShape, PolylineShape>;
+struct MeshShape {
+    std::vector<Vec3> positions;
+    std::vector<std::uint32_t> indices;
+    friend bool operator==(const MeshShape&, const MeshShape&) = default;
+};
+
+using Shape = std::variant<BoxShape, SphereShape, CylinderShape, ConeShape, TorusShape, PolylineShape, MeshShape>;
 
 template <class... Fns>
 struct Overloaded : Fns... {

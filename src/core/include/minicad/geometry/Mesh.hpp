@@ -8,6 +8,11 @@
 
 namespace minicad {
 
+struct WeldedMesh {
+    std::vector<Vec3> positions;
+    std::vector<std::uint32_t> indices;
+};
+
 struct Mesh {
     std::vector<Vec3> positions;
     std::vector<Vec3> normals;
@@ -28,6 +33,7 @@ struct Mesh {
     bool isClosed() const;
 
     Mesh transformed(const Mat4& matrix) const;
+    WeldedMesh weld() const;
 };
 
 }  // namespace minicad

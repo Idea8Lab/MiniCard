@@ -121,6 +121,36 @@ bool Mesh::isClosed() const {
     return true;
 }
 
+WeldedMesh Mesh::weld() const {
+    const std::vector<std::uint32_t> canonical = weldVertices(positions);
+    std::vector<std::uint32_t> compact(positions.size(), 0);
+    std::vector<bool> assigned(positions.size(), false);
+
+    WeldedMesh result;
+    const auto indexOf = [&](std::uint32_t original) {
+        const std::uint32_t root = canonical[original];
+        if (!assigned[root]) {
+            assigned[root] = true;
+            compact[root] = static_cast<std::uint32_t>(result.positions.size());
+            result.positions.push_back(positions[root]);
+        }
+        return compact[root];
+    };
+
+    for (std::size_t i = 0; i + 2 < indices.size(); i += 3) {
+        const std::uint32_t a = canonical[indices[i]];
+        const std::uint32_t b = canonical[indices[i + 1]];
+        const std::uint32_t c = canonical[indices[i + 2]];
+        if (a == b || b == c || a == c) {
+            continue;
+        }
+        result.indices.push_back(indexOf(a));
+        result.indices.push_back(indexOf(b));
+        result.indices.push_back(indexOf(c));
+    }
+    return result;
+}
+
 Mesh Mesh::transformed(const Mat4& matrix) const {
     Mesh result;
     result.indices = indices;

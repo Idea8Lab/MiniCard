@@ -67,6 +67,20 @@ TEST(PrimitivesTest, LowSegmentCountsAreClamped) {
     EXPECT_GT(mesh.volume(), 0.0f);
 }
 
+TEST(MeshTest, WeldMergesSharedCornersAndDropsDegenerateTriangles) {
+    Mesh box = primitives::box({2, 3, 4});
+    box.addTriangle(0, 0, 1);
+    const WeldedMesh welded = box.weld();
+    EXPECT_EQ(welded.positions.size(), 8u);
+    EXPECT_EQ(welded.indices.size(), 36u);
+
+    Mesh rebuilt;
+    rebuilt.positions = welded.positions;
+    rebuilt.indices = welded.indices;
+    EXPECT_TRUE(rebuilt.isClosed());
+    EXPECT_NEAR(rebuilt.volume(), 24.0f, 1e-4f);
+}
+
 TEST(MeshTest, OpenMeshIsNotClosed) {
     Mesh quad;
     quad.addQuad({0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {0, 0, 1});
