@@ -2,6 +2,14 @@
 
 A small 3D CAD app in C++20. Draw boxes, spheres, cylinders, cones, tori and polylines on a snapping grid, move them with a gizmo, edit their parameters, undo/redo everything. Reads and writes AutoCAD DXF, exports OBJ and STL.
 
+<p>
+  <a href="../../releases/latest/download/MiniCad-macos.zip"><img src="docs/images/download-mac.svg" alt="Download for Mac" height="56"></a>
+  <a href="../../releases/latest/download/MiniCad-linux-x64.tar.gz"><img src="docs/images/download-linux.svg" alt="Download for Linux" height="56"></a>
+  <a href="../../releases/latest/download/MiniCad-windows-x64.zip"><img src="docs/images/download-windows.svg" alt="Download for Windows" height="56"></a>
+</p>
+
+Each download contains `minicad` and the `minicad_solar` demo. The Mac build is unsigned: the first time, right-click each app and choose Open, or run `xattr -dr com.apple.quarantine MiniCad`.
+
 ![Demo](docs/images/demo.gif)
 
 | | |

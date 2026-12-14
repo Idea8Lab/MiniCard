@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="56" viewBox="0 0 196 56" role="img" aria-label="Download for Linux">
+  <title>Download for Linux</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d333b"/>
+      <stop offset="1" stop-color="#1f2328"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="195" height="55" rx="11" fill="url(#bg)" stroke="#57606a"/>
+  <g transform="translate(17 12)">
+    <ellipse cx="12" cy="15" rx="8" ry="10.5" fill="#ffffff"/>
+    <ellipse cx="12" cy="15" rx="6.6" ry="9.1" fill="#1f2328"/>
+    <ellipse cx="12" cy="18" rx="4.6" ry="6.2" fill="#ffffff"/>
+    <circle cx="9.6" cy="9.2" r="1.9" fill="#ffffff"/>
+    <circle cx="14.4" cy="9.2" r="1.9" fill="#ffffff"/>
+    <circle cx="10" cy="9.5" r="0.9" fill="#1f2328"/>
+    <circle cx="14" cy="9.5" r="0.9" fill="#1f2328"/>
+    <path d="M9.8 12.2L14.2 12.2L12 14.6Z" fill="#f5b52e"/>
+    <ellipse cx="7.6" cy="25.2" rx="3.6" ry="1.7" fill="#f5b52e"/>
+    <ellipse cx="16.4" cy="25.2" rx="3.6" ry="1.7" fill="#f5b52e"/>
+  </g>
+  <text x="58" y="24" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Download for</text>
+  <text x="58" y="44" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="600">Linux</text>
+</svg>

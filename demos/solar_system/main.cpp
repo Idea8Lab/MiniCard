@@ -2,6 +2,7 @@
 #include <cctype>
 #include <cstdio>
 #include <exception>
+#include <filesystem>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -24,6 +25,15 @@ void printUsage() {
         "  --textures DIR       folder with the 2k_*.jpg planet textures");
 }
 
+std::filesystem::path defaultTextureDirectory(const char* program) {
+    std::error_code ignored;
+    const std::filesystem::path beside = std::filesystem::absolute(program, ignored).parent_path() / "textures";
+    if (std::filesystem::is_directory(beside, ignored)) {
+        return beside;
+    }
+    return MINICAD_SOLAR_TEXTURE_DIR;
+}
+
 std::optional<int> bodyNamed(std::string_view name) {
     const auto all = minicad::solar::bodies();
     for (std::size_t i = 0; i < all.size(); ++i) {
@@ -44,7 +54,7 @@ std::optional<int> bodyNamed(std::string_view name) {
 
 int main(int argc, char** argv) {
     minicad::solar::SolarOptions options;
-    options.textureDirectory = MINICAD_SOLAR_TEXTURE_DIR;
+    options.textureDirectory = defaultTextureDirectory(argv[0]);
 
     for (int i = 1; i < argc; ++i) {
         const std::string_view arg = argv[i];
