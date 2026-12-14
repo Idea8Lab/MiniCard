@@ -208,7 +208,7 @@ std::unique_ptr<DemoScript> DemoScript::makeTour(DemoHost host) {
         .key(ImGuiKey_0)
         .wait(45);
 
-    s.caption("Save as .minicad, export OBJ or binary STL").wait(80);
+    s.caption("Save as .minicad; open and export AutoCAD DXF, OBJ or STL").wait(80);
     return demo;
 }
 
